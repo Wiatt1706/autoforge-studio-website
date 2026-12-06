@@ -658,9 +658,8 @@ docker compose up -d --build</pre>
     renderDemo(0)
     renderBp(0)
 
-    // Automatically hydrate real .exe & .apk direct download links from GitHub Releases!
+    // Automatically hydrate real .exe & .apk direct download links via Vercel Edge /api/latest (zero GitHub rate limit!)
     ;(async function syncLatestRelease() {
-      const REPO = 'Wiatt1706/autoforge-studio'
       const winBtn = document.getElementById('winDlBtn')
       const apkBtn = document.getElementById('apkDlBtn')
       const winMeta = document.getElementById('winMeta')
@@ -672,33 +671,37 @@ docker compose up -d --build</pre>
       const fmtMB = (bytes) => (bytes > 0 ? `${(bytes / (1024 * 1024)).toFixed(1)} MB` : '')
 
       try {
-        const res = await fetch(`https://api.github.com/repos/${REPO}/releases/latest`, {
-          headers: { Accept: 'application/vnd.github+json' },
-        })
+        const res = await fetch('/api/latest')
         if (!res.ok) return
-        const rel = await res.json()
-        const tag = rel.tag_name || ''
-        const dateStr = rel.published_at ? rel.published_at.slice(0, 10) : ''
-        const assets = Array.isArray(rel.assets) ? rel.assets : []
-        const winAsset = assets.find((a) => /\.exe$/i.test(a.name || ''))
-        const apkAsset = assets.find((a) => /\.apk$/i.test(a.name || ''))
+        const data = await res.json()
+        const tag = data.tag || (data.version ? `v${data.version}` : '')
+        const dateStr = data.released_at ? String(data.released_at).slice(0, 10) : ''
+
+        if (!data.ready) {
+          if (banner) {
+            banner.textContent = `双端安装包（${tag || 'v2.2.0'}）正在 GitHub 云端自动构建发布中，完成后本页将自动切换为 .exe 与 .apk 直链下载。`
+          }
+          return
+        }
 
         if (tag && banner) {
           banner.textContent = `当前最新发布版本 ${tag}${dateStr ? `（${dateStr} 发布）` : ''} · 已安装客户端打开后将自动弹窗提示一键升级。`
         }
-        if (winAsset && winBtn) {
-          winBtn.href = winAsset.browser_download_url
-          winBtn.textContent = `下载 Windows 安装包 (${tag}${winAsset.size ? ' · ' + fmtMB(winAsset.size) : ''})`
-          if (winMeta) winMeta.textContent = `${tag} · ${winAsset.name} · 升级自动保留全部历史数据`
+        const win = data.windows || {}
+        const apk = data.android || {}
+        if (win.url && winBtn) {
+          winBtn.href = win.url
+          winBtn.textContent = `下载 Windows 安装包 (${tag}${win.size_bytes ? ' · ' + fmtMB(win.size_bytes) : ''})`
+          if (winMeta) winMeta.textContent = `${tag} · ${win.filename || 'AutoForge-Studio-Setup.exe'} · 升级自动保留全部历史数据`
         }
-        if (apkAsset && apkBtn) {
-          apkBtn.href = apkAsset.browser_download_url
-          apkBtn.textContent = `下载 Android 客户端 (${tag}${apkAsset.size ? ' · ' + fmtMB(apkAsset.size) : ''})`
-          if (apkMeta) apkMeta.textContent = `${tag} · ${apkAsset.name} · 局域网直连 & 4G/5G 中继`
+        if (apk.url && apkBtn) {
+          apkBtn.href = apk.url
+          apkBtn.textContent = `下载 Android 客户端 (${tag}${apk.size_bytes ? ' · ' + fmtMB(apk.size_bytes) : ''})`
+          if (apkMeta) apkMeta.textContent = `${tag} · ${apk.filename || 'AutoForge-Companion.apk'} · 局域网直连 & 4G/5G 中继`
         }
-        if (rel.body && notesBox && notesText && notesTitle) {
+        if (data.notes && notesBox && notesText && notesTitle) {
           notesTitle.textContent = `最新版本 ${tag} 更新日志${dateStr ? ' · ' + dateStr : ''}`
-          notesText.textContent = rel.body.trim()
+          notesText.textContent = String(data.notes).trim()
           notesBox.style.display = 'block'
         }
       } catch (_err) {
