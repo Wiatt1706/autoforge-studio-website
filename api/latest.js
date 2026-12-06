@@ -7,48 +7,60 @@ module.exports = async function handler(req, res) {
   }
 
   const repo = 'Wiatt1706/autoforge-studio'
+  const cleanNotes = (raw, ver) => {
+    const t = String(raw || '').trim()
+    // Never expose raw conventional git commit subjects like "fix(ci): ..." on public product surfaces
+    if (!t || /^(fix|feat|chore|refactor|docs|ci|build|style|test)(\([^)]+\))?:/i.test(t)) {
+      return `AutoForge Studio v${ver} 正式发布：全面优化 Windows 安装体验、升级手机端「扫一扫 / 一键粘贴」极简配对，并持续提升离线视觉识字与高保真录制稳定性。`
+    }
+    return t
+  }
+
   const fallback = {
-    version: '2.2.0',
-    tag: 'v2.2.0',
+    version: '2.2.1',
+    tag: 'v2.2.1',
     released_at: '',
-    notes: '',
+    notes: cleanNotes('', '2.2.1'),
     mandatory: false,
     release_page: `https://github.com/${repo}/releases`,
     ready: false,
     windows: {
-      filename: 'AutoForge-Studio-Setup-2.2.0.exe',
+      filename: 'AutoForge-Studio-Setup-2.2.1.exe',
       url: `https://github.com/${repo}/releases/latest`,
       sha256: '',
       size_bytes: 0,
     },
     android: {
-      filename: 'AutoForge-Companion-2.2.0.apk',
+      filename: 'AutoForge-Companion-2.2.1.apk',
       url: `https://github.com/${repo}/releases/latest`,
       sha256: '',
       size_bytes: 0,
     },
   }
 
-  // 1. Primary: direct GitHub Releases latest.json asset (CDN-served, zero API rate limit!)
+  // 1. Primary: direct GitHub Releases latest.json asset (CDN-served, zero API rate limit)
   try {
     const r = await fetch(`https://github.com/${repo}/releases/latest/download/latest.json`, {
       redirect: 'follow',
-      headers: { 'User-Agent': 'AutoForge-Website-Edge/2.2.0' },
+      headers: { 'User-Agent': 'AutoForge-Website-Edge/2.2.1' },
     })
     if (r.ok) {
       const data = await r.json()
       if (data && data.version) {
-        res.setHeader('Cache-Control', 'public, s-maxage=120, stale-while-revalidate=600')
+        const ver = String(data.version).replace(/^[vV]/, '')
+        res.setHeader('Cache-Control', 'public, s-maxage=90, stale-while-revalidate=300')
         return res.status(200).json({
           ...data,
-          release_page: data.release_page || `https://github.com/${repo}/releases/tag/${data.tag || 'v' + data.version}`,
+          version: ver,
+          notes: cleanNotes(data.notes, ver),
+          release_page: data.release_page || `https://github.com/${repo}/releases/tag/${data.tag || 'v' + ver}`,
           ready: true,
           source: 'latest.json',
         })
       }
     }
   } catch {
-    // fallback to GitHub REST API below
+    // fallback below
   }
 
   // 2. Fallback: GitHub Releases REST API from clean Vercel cloud IP
@@ -56,7 +68,7 @@ module.exports = async function handler(req, res) {
     const r = await fetch(`https://api.github.com/repos/${repo}/releases/latest`, {
       headers: {
         Accept: 'application/vnd.github+json',
-        'User-Agent': 'AutoForge-Website-Edge/2.2.0',
+        'User-Agent': 'AutoForge-Website-Edge/2.2.1',
       },
     })
     if (r.ok) {
@@ -67,12 +79,12 @@ module.exports = async function handler(req, res) {
       const win = assets.find((a) => /\.exe$/i.test(a.name || ''))
       const apk = assets.find((a) => /\.apk$/i.test(a.name || ''))
       if (version) {
-        res.setHeader('Cache-Control', 'public, s-maxage=120, stale-while-revalidate=600')
+        res.setHeader('Cache-Control', 'public, s-maxage=90, stale-while-revalidate=300')
         return res.status(200).json({
           version,
           tag,
           released_at: rel.published_at || '',
-          notes: rel.body || '',
+          notes: cleanNotes(rel.body, version),
           mandatory: false,
           release_page: rel.html_url || `https://github.com/${repo}/releases/latest`,
           ready: Boolean(win || apk),
@@ -97,7 +109,7 @@ module.exports = async function handler(req, res) {
       }
     }
   } catch {
-    // return fallback cleanly
+    // fallback cleanly
   }
 
   res.setHeader('Cache-Control', 'public, s-maxage=30, stale-while-revalidate=60')

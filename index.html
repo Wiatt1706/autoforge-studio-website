@@ -3,504 +3,1105 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>AutoForge Studio — 专业桌面与网页自动化数字员工平台</title>
-  <meta name="description" content="导演级高保真桌面录制、智能自适应浓缩等待、防撞车并发调度队列、向日葵/ToDesk 硬件扫描码控制、手机 4G/5G 远程截图反写与消费型动态数据池。" />
-  <meta property="og:title" content="AutoForge Studio — 专业桌面与网页自动化数字员工平台" />
-  <meta property="og:description" content="把重复桌面与网页操作交由你的私人数字员工稳定运行，随时用手机 4G/5G 远程协助与补料。" />
-  <meta property="og:type" content="website" />
-  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <title>AutoForge Studio — 下一代本地优先桌面与跨端数字员工平台</title>
+  <meta name="description" content="AutoForge Studio 融合高保真录制、离线视觉识别、多任务防冲突调度与手机伴侣协同，让 Windows 桌面与网页重复工作流安全、高速、无人值守运行。" />
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
   <style>
     :root {
-      --bg: #080b11;
-      --surface: rgba(16, 22, 35, 0.64);
-      --surface-hi: rgba(20, 29, 46, 0.78);
-      --sub: rgba(7, 11, 18, 0.72);
-      --border: rgba(255, 255, 255, 0.08);
-      --border-hi: rgba(255, 255, 255, 0.16);
-      --text: #edf2fa;
+      --bg: #050811;
+      --bg-2: #080d1a;
+      --surface: rgba(15, 22, 39, 0.62);
+      --surface-strong: rgba(15, 22, 39, 0.86);
+      --border: rgba(255, 255, 255, 0.085);
+      --border-hi: rgba(125, 211, 252, 0.34);
+      --text: #f3f6fc;
       --muted: #94a3b8;
       --dim: #64748b;
       --sky: #38bdf8;
-      --blue: #2563eb;
+      --blue: #3b82f6;
+      --indigo: #818cf8;
       --emerald: #34d399;
       --amber: #fbbf24;
-      --violet: #c084fc;
-      --rose: #fb7185;
-      --radius: 18px;
+      --radius-xl: 24px;
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --shadow-xl: 0 30px 80px -20px rgba(0, 0, 0, 0.72), inset 0 1px 0 rgba(255, 255, 255, 0.08);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
+    html { scroll-behavior: smooth; color-scheme: dark; }
+
     body {
-      font-family: "Inter", "PingFang SC", "Microsoft YaHei UI", system-ui, -apple-system, sans-serif;
-      background-color: var(--bg);
-      background-image:
-        radial-gradient(ellipse 68% 44% at 15% -4%, rgba(56, 189, 248, 0.11), transparent 62%),
-        radial-gradient(ellipse 52% 38% at 86% 12%, rgba(99, 102, 241, 0.095), transparent 60%),
-        radial-gradient(ellipse 58% 42% at 50% 102%, rgba(14, 165, 233, 0.07), transparent 60%);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei UI", sans-serif;
+      background: var(--bg);
       color: var(--text);
-      line-height: 1.6;
+      line-height: 1.65;
+      overflow-x: hidden;
       -webkit-font-smoothing: antialiased;
-      font-feature-settings: "cv02", "cv03", "cv04", "cv11";
-      min-height: 100vh;
     }
 
-    a { color: inherit; text-decoration: none; }
-    .container { max-width: 1140px; margin: 0 auto; padding: 0 24px; }
-    .mono { font-family: "JetBrains Mono", "Cascadia Code", Consolas, monospace; font-variant-numeric: tabular-nums; }
-
-    /* Sticky Frosted Glass Header */
-    header {
-      position: sticky; top: 0; z-index: 50;
-      background: rgba(8, 11, 17, 0.74);
-      backdrop-filter: blur(22px) saturate(145%);
-      -webkit-backdrop-filter: blur(22px) saturate(145%);
-      border-bottom: 1px solid var(--border);
+    .mono {
+      font-family: "JetBrains Mono", "Cascadia Code", "SFMono-Regular", Consolas, monospace;
+      font-variant-numeric: tabular-nums;
     }
-    .nav-inner { height: 62px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
-    .brand { display: flex; align-items: center; gap: 10px; font-weight: 600; font-size: 14.5px; letter-spacing: -0.02em; }
+
+    /* Ambient Atmospheric Canvas */
+    .bg-canvas {
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      pointer-events: none;
+      background:
+        radial-gradient(ellipse 68% 48% at 50% -10%, rgba(56, 189, 248, 0.16), transparent 62%),
+        radial-gradient(ellipse 46% 42% at 86% 18%, rgba(99, 102, 241, 0.13), transparent 62%),
+        radial-gradient(ellipse 40% 36% at 14% 72%, rgba(16, 185, 129, 0.08), transparent 60%),
+        linear-gradient(180deg, #050811 0%, #070b15 55%, #050811 100%);
+    }
+
+    .bg-grid {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background-image:
+        linear-gradient(rgba(255, 255, 255, 0.028) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.028) 1px, transparent 1px);
+      background-size: 56px 56px;
+      mask-image: radial-gradient(ellipse 85% 65% at 50% 18%, #000 35%, transparent 100%);
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Floating Glass Header */
+    .nav-wrap {
+      position: sticky;
+      top: 14px;
+      z-index: 60;
+      padding: 0 20px;
+      margin-bottom: -14px;
+    }
+
+    .nav {
+      max-width: 1132px;
+      margin: 0 auto;
+      height: 58px;
+      padding: 0 12px 0 18px;
+      border-radius: 999px;
+      background: rgba(10, 15, 28, 0.72);
+      backdrop-filter: blur(24px) saturate(180%);
+      -webkit-backdrop-filter: blur(24px) saturate(180%);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      box-shadow: 0 12px 36px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--text);
+      font-weight: 650;
+      font-size: 14.5px;
+      letter-spacing: -0.015em;
+    }
+
     .brand-icon {
-      width: 30px; height: 30px; border-radius: 9px;
-      background: linear-gradient(135deg, #38bdf8, #2563eb);
-      display: grid; place-items: center;
-      box-shadow: 0 3px 14px rgba(56, 189, 248, 0.28), inset 0 1px 0 rgba(255,255,255,0.28);
+      width: 30px;
+      height: 30px;
+      border-radius: 9px;
+      background: linear-gradient(145deg, #16243d, #0a1020);
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      box-shadow: 0 0 18px rgba(56, 189, 248, 0.25);
+      display: grid;
+      place-items: center;
     }
-    .brand-ver {
-      font-size: 10.5px; color: var(--muted); padding: 2px 7px; border-radius: 999px;
-      background: rgba(255,255,255,0.05); border: 1px solid var(--border); font-weight: 500;
-    }
-    nav { display: flex; align-items: center; gap: 24px; font-size: 13px; color: var(--muted); }
-    nav a { transition: color 150ms; }
-    nav a:hover { color: #fff; }
 
-    /* Tactile Buttons */
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 26px;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 500;
+      transition: color 0.18s ease;
+    }
+
+    .nav-links a:hover { color: #fff; }
+
+    /* Buttons */
     .btn {
-      display: inline-flex; align-items: center; justify-content: center; gap: 7px;
-      padding: 9px 17px; border-radius: 11px; font-size: 13px; font-weight: 500;
-      border: 1px solid transparent; cursor: pointer; transition: all 150ms cubic-bezier(.2,0,0,1);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      border-radius: 999px;
+      font-size: 13.5px;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: all 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+      white-space: nowrap;
     }
-    .btn-primary {
-      background: linear-gradient(180deg, #38bdf8, #2563eb);
-      color: #fff;
-      box-shadow: 0 2px 10px rgba(37, 99, 235, 0.32), inset 0 1px 0 rgba(255,255,255,0.24);
-    }
-    .btn-primary:hover { filter: brightness(1.08); transform: translateY(-1px); }
-    .btn-glass {
-      background: rgba(255,255,255,0.048); border-color: var(--border); color: var(--text);
-      backdrop-filter: blur(12px);
-    }
-    .btn-glass:hover { background: rgba(255,255,255,0.09); border-color: var(--border-hi); }
 
-    /* Frosted Glass Islands */
-    .glass {
-      background: var(--surface);
-      backdrop-filter: blur(20px) saturate(140%);
-      -webkit-backdrop-filter: blur(20px) saturate(140%);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.06);
-      transition: border-color 180ms ease, background 180ms ease;
+    .btn-sm { padding: 8px 16px; font-size: 12.5px; }
+    .btn-lg { padding: 13px 24px; font-size: 14px; }
+
+    .btn-primary {
+      color: #fff;
+      background: linear-gradient(180deg, #38bdf8 0%, #2563eb 100%);
+      border-color: rgba(186, 230, 253, 0.35);
+      box-shadow: 0 10px 28px -8px rgba(37, 99, 235, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.3);
     }
-    .glass:hover { border-color: var(--border-hi); }
+
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      filter: brightness(1.07);
+      box-shadow: 0 14px 34px -6px rgba(56, 189, 248, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.4);
+    }
+
+    .btn-glass {
+      color: #e2e8f0;
+      background: rgba(255, 255, 255, 0.055);
+      border-color: rgba(255, 255, 255, 0.12);
+      backdrop-filter: blur(14px);
+    }
+
+    .btn-glass:hover {
+      color: #fff;
+      background: rgba(255, 255, 255, 0.1);
+      border-color: rgba(255, 255, 255, 0.22);
+      transform: translateY(-1px);
+    }
+
+    /* Interactive Spotlight Glass Card */
+    .glass-card {
+      position: relative;
+      background: var(--surface);
+      backdrop-filter: blur(22px) saturate(165%);
+      -webkit-backdrop-filter: blur(22px) saturate(165%);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-xl);
+      box-shadow: var(--shadow-xl);
+      overflow: hidden;
+      transition: border-color 0.25s ease, transform 0.25s ease;
+    }
+
+    .glass-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), rgba(56, 189, 248, 0.11), transparent 65%);
+    }
+
+    .glass-card:hover::before { opacity: 1; }
+    .glass-card:hover { border-color: rgba(148, 163, 184, 0.22); }
 
     /* Hero */
-    .hero { padding: 78px 0 52px; text-align: center; }
-    .eyebrow {
-      display: inline-flex; align-items: center; gap: 8px;
-      padding: 5px 14px; border-radius: 999px; font-size: 12px; color: #bae6fd;
-      background: rgba(56, 189, 248, 0.09); border: 1px solid rgba(56, 189, 248, 0.24);
+    .hero {
+      padding: 96px 0 64px;
+      text-align: center;
+    }
+
+    .hero-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px 6px 10px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.08);
+      border: 1px solid rgba(56, 189, 248, 0.24);
+      color: #bae6fd;
+      font-size: 12px;
+      font-weight: 500;
+      margin-bottom: 24px;
+      backdrop-filter: blur(12px);
+    }
+
+    .pulse-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--emerald);
+      box-shadow: 0 0 12px var(--emerald);
+    }
+
+    .hero h1 {
+      font-size: clamp(36px, 5.4vw, 64px);
+      font-weight: 750;
+      line-height: 1.1;
+      letter-spacing: -0.038em;
+      max-width: 900px;
+      margin: 0 auto 20px;
+      color: #ffffff;
+    }
+
+    .grad-text {
+      background: linear-gradient(105deg, #f0f9ff 0%, #7dd3fc 38%, #60a5fa 72%, #a5b4fc 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero-sub {
+      max-width: 660px;
+      margin: 0 auto 34px;
+      color: var(--muted);
+      font-size: 16px;
+      line-height: 1.75;
+    }
+
+    .hero-cta {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .hero-meta {
+      font-size: 12px;
+      color: var(--dim);
+      margin-bottom: 52px;
+    }
+
+    /* Dual-Device Hero Stage (Desktop Workbench + Floating Mobile Companion) */
+    .stage-wrap {
+      position: relative;
+      max-width: 1100px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 278px;
+      gap: 18px;
+      align-items: stretch;
+      text-align: left;
+    }
+
+    .studio-frame {
+      background: rgba(9, 13, 24, 0.88);
+      border: 1px solid rgba(255, 255, 255, 0.11);
+      border-radius: 22px;
+      overflow: hidden;
+      box-shadow: 0 36px 90px -18px rgba(0, 0, 0, 0.85), 0 0 0 1px rgba(56, 189, 248, 0.08);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .studio-bar {
+      height: 44px;
+      padding: 0 14px;
+      background: rgba(255, 255, 255, 0.025);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .win-dots { display: flex; gap: 7px; }
+    .win-dots span { width: 10px; height: 10px; border-radius: 50%; background: rgba(255, 255, 255, 0.14); }
+    .win-dots span:nth-child(1) { background: #fb7185; opacity: 0.8; }
+    .win-dots span:nth-child(2) { background: #fbbf24; opacity: 0.8; }
+    .win-dots span:nth-child(3) { background: #34d399; opacity: 0.8; }
+
+    .demo-tabs {
+      display: flex;
+      gap: 4px;
+      padding: 3px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      border-radius: 10px;
+      overflow-x: auto;
+    }
+
+    .demo-tab {
+      background: transparent;
+      border: none;
+      color: var(--muted);
+      font-size: 11.5px;
+      font-weight: 550;
+      padding: 5px 11px;
+      border-radius: 7px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.18s ease;
+    }
+
+    .demo-tab:hover { color: #e2e8f0; }
+    .demo-tab.active {
+      background: rgba(56, 189, 248, 0.16);
+      color: #e0f2fe;
+      box-shadow: inset 0 0 0 1px rgba(56, 189, 248, 0.35);
+    }
+
+    .studio-body {
+      padding: 18px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .step-list { display: flex; flex-direction: column; gap: 8px; }
+
+    .step-row {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.028);
+      border: 1px solid rgba(255, 255, 255, 0.055);
+      font-size: 12.5px;
+    }
+
+    .step-badge {
+      width: 22px;
+      height: 22px;
+      border-radius: 7px;
+      background: rgba(56, 189, 248, 0.14);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      color: #7dd3fc;
+      font-size: 11px;
+      font-weight: 600;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .step-title { flex: 1; color: #e2e8f0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+    .step-chip {
+      font-size: 10.5px;
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: rgba(52, 211, 153, 0.11);
+      color: #6ee7b7;
+      border: 1px solid rgba(52, 211, 153, 0.22);
+      flex-shrink: 0;
+    }
+
+    .studio-footer-bar {
+      padding: 10px 14px;
+      border-radius: 12px;
+      background: rgba(4, 7, 15, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 11.5px;
+      color: #94a3b8;
+    }
+
+    /* Floating Mobile Companion Mockup */
+    .phone-frame {
+      background: linear-gradient(180deg, rgba(16, 24, 42, 0.92), rgba(9, 13, 24, 0.96));
+      border: 1px solid rgba(255, 255, 255, 0.13);
+      border-radius: 28px;
+      padding: 14px;
+      box-shadow: 0 36px 80px -16px rgba(0, 0, 0, 0.85), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .phone-notch {
+      width: 74px;
+      height: 5px;
+      border-radius: 99px;
+      background: rgba(255, 255, 255, 0.14);
+      margin: 0 auto 4px;
+    }
+
+    .phone-hdr {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11.5px;
+    }
+
+    .phone-card {
+      padding: 12px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(56, 189, 248, 0.22);
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .phone-shot {
+      height: 76px;
+      border-radius: 10px;
+      background:
+        linear-gradient(135deg, rgba(56, 189, 248, 0.16), rgba(99, 102, 241, 0.14)),
+        rgba(5, 9, 18, 0.8);
+      border: 1px dashed rgba(125, 211, 252, 0.35);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      font-size: 11px;
+      color: #bae6fd;
+    }
+
+    .phone-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
+    .phone-btn {
+      padding: 7px 8px;
+      border-radius: 9px;
+      font-size: 11px;
+      font-weight: 600;
+      text-align: center;
+    }
+    .phone-btn-ok { background: linear-gradient(180deg, #38bdf8, #2563eb); color: #fff; }
+    .phone-btn-sec { background: rgba(255, 255, 255, 0.07); color: #cbd5e1; border: 1px solid rgba(255, 255, 255, 0.1); }
+
+    /* Trust Metrics Strip */
+    .trust-strip {
+      padding: 26px 0 40px;
+    }
+
+    .trust-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+    }
+
+    .trust-item {
+      padding: 18px 20px;
+      border-radius: 16px;
+      background: rgba(15, 22, 39, 0.42);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+    }
+
+    .trust-val {
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: #fff;
+      margin-bottom: 3px;
+    }
+
+    .trust-lbl { font-size: 12.5px; color: var(--muted); }
+
+    /* Section Headings */
+    section { padding: 78px 0; }
+
+    .sec-head {
+      text-align: center;
+      max-width: 680px;
+      margin: 0 auto 44px;
+    }
+
+    .sec-kicker {
+      display: inline-block;
+      font-size: 11.5px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--sky);
+      margin-bottom: 10px;
+    }
+
+    .sec-head h2 {
+      font-size: clamp(26px, 3.6vw, 40px);
+      font-weight: 720;
+      letter-spacing: -0.03em;
+      line-height: 1.18;
+      margin-bottom: 12px;
+    }
+
+    .sec-head p { color: var(--muted); font-size: 15px; }
+
+    /* Asymmetrical Bento Grid */
+    .bento {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 16px;
+    }
+
+    .bento-card { padding: 26px; display: flex; flex-direction: column; justify-content: space-between; gap: 16px; }
+    .span-7 { grid-column: span 7; }
+    .span-5 { grid-column: span 5; }
+    .span-4 { grid-column: span 4; }
+    .span-6 { grid-column: span 6; }
+
+    .icon-box {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: rgba(56, 189, 248, 0.1);
+      border: 1px solid rgba(56, 189, 248, 0.24);
+      display: grid;
+      place-items: center;
+      color: var(--sky);
+      margin-bottom: 14px;
+    }
+
+    .bento-card h3 { font-size: 17px; font-weight: 650; letter-spacing: -0.015em; margin-bottom: 7px; }
+    .bento-card p { font-size: 13.5px; color: var(--muted); line-height: 1.7; }
+
+    .mini-visual {
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: rgba(4, 7, 15, 0.65);
+      border: 1px solid rgba(255, 255, 255, 0.065);
+      font-size: 11.5px;
+    }
+
+    .speed-bar {
+      height: 7px;
+      border-radius: 99px;
+      background: rgba(255, 255, 255, 0.07);
+      overflow: hidden;
+      margin: 8px 0 4px;
+    }
+
+    .speed-fill {
+      height: 100%;
+      width: 14%;
+      border-radius: 99px;
+      background: linear-gradient(90deg, var(--sky), var(--emerald));
+      box-shadow: 0 0 12px rgba(52, 211, 153, 0.5);
+    }
+
+    /* Industry Scenarios */
+    .seg-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
       margin-bottom: 22px;
     }
-    .pulse-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--emerald); box-shadow: 0 0 8px var(--emerald); }
-    h1 {
-      font-size: clamp(32px, 4.8vw, 54px); font-weight: 700; letter-spacing: -0.032em; line-height: 1.14;
-      max-width: 820px; margin: 0 auto 18px;
-      background: linear-gradient(180deg, #ffffff 35%, #94a3b8 100%);
-      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
-    }
-    .hero-sub { font-size: 15.5px; color: var(--muted); max-width: 660px; margin: 0 auto 30px; }
-    .hero-actions { display: flex; justify-content: center; gap: 11px; flex-wrap: wrap; }
 
-    /* Interactive IDEA Studio Showcase Mockup */
-    .studio-frame { margin-top: 48px; text-align: left; overflow: hidden; }
-    .studio-chrome {
-      display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
-      padding: 12px 18px; border-bottom: 1px solid var(--border);
-      background: rgba(9, 13, 21, 0.65);
-    }
-    .dots { display: flex; gap: 7px; align-items: center; }
-    .dots i { display: block; width: 10px; height: 10px; border-radius: 50%; background: rgba(255,255,255,0.14); }
-    .demo-tabs { display: flex; gap: 4px; flex-wrap: wrap; background: rgba(255,255,255,0.035); padding: 4px; border-radius: 11px; border: 1px solid var(--border); }
-    .demo-tab {
-      background: transparent; border: none; color: var(--muted); font-size: 12px; font-weight: 500;
-      padding: 5px 12px; border-radius: 8px; cursor: pointer; transition: all 150ms;
-    }
-    .demo-tab.active { background: rgba(255,255,255,0.1); color: #fff; box-shadow: inset 0 1px 0 rgba(255,255,255,0.1); }
-    .studio-body { padding: 22px; min-height: 290px; display: grid; grid-template-columns: 1.2fr 1fr; gap: 20px; align-items: stretch; }
-    .studio-statusbar {
-      padding: 7px 18px; border-top: 1px solid var(--border); background: rgba(7, 10, 16, 0.8);
-      display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;
-      font-size: 11px; color: var(--dim);
-    }
-    .sub-box { background: var(--sub); border: 1px solid rgba(255,255,255,0.065); border-radius: 13px; padding: 16px; }
-    .step-row {
-      display: flex; align-items: center; gap: 10px; padding: 9px 12px; border-radius: 10px;
-      background: rgba(17, 24, 38, 0.65); border: 1px solid rgba(255,255,255,0.06);
-      font-size: 12.5px; margin-bottom: 8px;
-    }
-    .step-row:last-child { margin-bottom: 0; }
-    .step-idx {
-      width: 21px; height: 21px; border-radius: 6px; background: rgba(56,189,248,0.14); color: #7dd3fc;
-      display: grid; place-items: center; font-size: 11px; flex-shrink: 0;
-    }
-    .pill-tag {
-      font-size: 10.5px; padding: 2px 8px; border-radius: 6px; border: 1px solid rgba(255,255,255,0.08);
-      background: rgba(255,255,255,0.045); color: var(--muted); margin-left: auto; white-space: nowrap;
-    }
-
-    /* Sections */
-    section { padding: 62px 0; }
-    .sec-head { margin-bottom: 32px; max-width: 650px; }
-    .sec-kicker { font-size: 11.5px; color: var(--sky); font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 8px; }
-    .sec-head h2 { font-size: clamp(24px, 3vw, 34px); font-weight: 650; letter-spacing: -0.025em; margin-bottom: 10px; }
-    .sec-head p { font-size: 14.5px; color: var(--muted); }
-
-    /* Grids */
-    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
-    .card-pad { padding: 24px; }
-    .icon-box {
-      width: 38px; height: 38px; border-radius: 11px; margin-bottom: 16px;
-      background: rgba(255,255,255,0.045); border: 1px solid rgba(255,255,255,0.08);
-      display: grid; place-items: center; color: var(--sky);
-    }
-    .card-pad h3 { font-size: 15.5px; font-weight: 600; margin-bottom: 8px; letter-spacing: -0.01em; }
-    .card-pad p { font-size: 13px; color: var(--muted); line-height: 1.7; }
-
-    /* 3-Project Pairing Flow */
-    .flow-steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 20px; }
-    .flow-card { padding: 20px; position: relative; }
-    .flow-num { font-size: 11px; color: var(--sky); margin-bottom: 8px; display: inline-block; }
-
-    /* Blueprints Tabs */
-    .seg-bar {
-      display: inline-flex; flex-wrap: wrap; gap: 5px; padding: 5px;
-      background: rgba(255,255,255,0.035); border: 1px solid var(--border); border-radius: 13px;
-      margin-bottom: 20px;
-    }
     .seg-btn {
-      background: transparent; border: none; color: var(--muted); font-size: 12.5px; font-weight: 500;
-      padding: 7px 14px; border-radius: 9px; cursor: pointer; transition: all 150ms;
-    }
-    .seg-btn.active { background: rgba(255,255,255,0.1); color: #fff; box-shadow: inset 0 1px 0 rgba(255,255,255,0.1); }
-    .bp-panel { padding: 26px; display: grid; grid-template-columns: 1.1fr 1fr; gap: 24px; }
-
-    /* Downloads */
-    .dl-card { padding: 26px; display: flex; flex-direction: column; justify-content: space-between; gap: 20px; }
-    .dl-list { list-style: none; display: flex; flex-direction: column; gap: 8px; font-size: 13px; color: var(--muted); margin-top: 14px; }
-    .dl-list li { display: flex; align-items: flex-start; gap: 8px; }
-    .dl-list li::before { content: ""; width: 5px; height: 5px; border-radius: 50%; background: var(--sky); margin-top: 8px; flex-shrink: 0; }
-    pre {
-      background: #06090f; border: 1px solid rgba(255,255,255,0.07);
-      border-radius: 11px; padding: 14px; font-size: 12px; color: #cbd5e1; overflow-x: auto; line-height: 1.65;
+      padding: 8px 15px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      color: var(--muted);
+      font-size: 12.5px;
+      font-weight: 550;
+      cursor: pointer;
+      transition: all 0.18s ease;
     }
 
-    /* FAQ Accordion */
-    .faq-list { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
-    .faq-item { padding: 20px 22px; }
-    .faq-item h4 { font-size: 14.5px; font-weight: 600; margin-bottom: 8px; color: #fff; }
-    .faq-item p { font-size: 13px; color: var(--muted); line-height: 1.7; }
+    .seg-btn:hover { color: #fff; border-color: rgba(255, 255, 255, 0.18); }
+    .seg-btn.active {
+      color: #e0f2fe;
+      background: rgba(56, 189, 248, 0.14);
+      border-color: rgba(56, 189, 248, 0.42);
+    }
 
-    footer { border-top: 1px solid var(--border); padding: 34px 0 46px; color: var(--dim); font-size: 12.5px; }
-    .foot-inner { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+    .bp-panel {
+      padding: 30px;
+      display: grid;
+      grid-template-columns: 1.05fr 1fr;
+      gap: 28px;
+      align-items: center;
+    }
 
-    @media (max-width: 920px) {
-      .grid-3, .flow-steps, .studio-body, .bp-panel, .faq-list { grid-template-columns: 1fr; }
-      nav { display: none; }
+    /* 3-Step Pairing Journey */
+    .steps-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    .step-card { padding: 24px; }
+    .step-num {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--sky);
+      letter-spacing: 0.12em;
+      margin-bottom: 10px;
+    }
+
+    /* Flagship Download Section (2 Clean Hero Cards) */
+    .dl-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+      max-width: 960px;
+      margin: 0 auto;
+    }
+
+    .dl-card {
+      padding: 30px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 22px;
+    }
+
+    .dl-card-featured {
+      border-color: rgba(56, 189, 248, 0.28);
+      background: linear-gradient(165deg, rgba(20, 34, 62, 0.72), rgba(11, 17, 31, 0.82));
+    }
+
+    .dl-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+
+    .dl-list {
+      list-style: none;
+      margin-top: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      font-size: 13px;
+      color: #cbd5e1;
+    }
+
+    .dl-list li { display: flex; align-items: flex-start; gap: 9px; }
+    .dl-list li::before { content: "✓"; color: var(--emerald); font-weight: 700; }
+
+    .sha-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: 10px;
+      padding: 7px 10px;
+      border-radius: 9px;
+      background: rgba(4, 7, 15, 0.55);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      font-size: 10.5px;
+      color: var(--dim);
+    }
+
+    .sha-copy {
+      background: none;
+      border: none;
+      color: var(--sky);
+      font-size: 11px;
+      cursor: pointer;
+    }
+
+    .release-note-box {
+      max-width: 960px;
+      margin: 18px auto 0;
+      padding: 18px 22px;
+      border-radius: 16px;
+      display: none;
+    }
+
+    /* FAQ */
+    .faq-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+      max-width: 960px;
+      margin: 0 auto;
+    }
+
+    .faq-item { padding: 22px 24px; }
+    .faq-item h4 { font-size: 14.5px; font-weight: 620; margin-bottom: 7px; color: #f8fafc; }
+    .faq-item p { font-size: 13px; color: var(--muted); line-height: 1.75; }
+
+    footer {
+      border-top: 1px solid rgba(255, 255, 255, 0.07);
+      padding: 36px 0 48px;
+      color: var(--dim);
+      font-size: 12.5px;
+    }
+
+    .foot-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    @media (max-width: 960px) {
+      .stage-wrap, .bp-panel, .dl-grid, .faq-grid { grid-template-columns: 1fr; }
+      .trust-grid { grid-template-columns: repeat(2, 1fr); }
+      .steps-3 { grid-template-columns: 1fr; }
+      .span-7, .span-5, .span-4, .span-6 { grid-column: span 12; }
+      .nav-links { display: none; }
     }
   </style>
 </head>
 <body>
-  <header>
-    <div class="container nav-inner">
+  <div class="bg-canvas"></div>
+  <div class="bg-grid"></div>
+
+  <!-- Floating Frosted Pill Header -->
+  <div class="nav-wrap">
+    <header class="nav">
       <a href="#" class="brand">
         <span class="brand-icon">
-          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M15 2v2M15 20v2M2 15h2M2 9h2M20 15h2M20 9h2M9 2v2M9 20v2"/></svg>
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none">
+            <path d="M13.5 2L4.5 13.5H11.2L9.8 22L19.5 10.2H12.8L13.5 2Z" fill="#38BDF8"/>
+          </svg>
         </span>
-        AutoForge Studio
-        <span class="brand-ver mono">v2.1</span>
+        <span>AutoForge Studio</span>
       </a>
-      <nav>
-        <a href="#preview">实时演练</a>
-        <a href="#architecture">三端架构</a>
-        <a href="#features">核心引擎</a>
-        <a href="#blueprints">标准案例</a>
-        <a href="#download">下载与部署</a>
+      <nav class="nav-links">
+        <a href="#capabilities">核心引擎</a>
+        <a href="#scenarios">行业方案</a>
+        <a href="#companion">双端协同</a>
+        <a href="#download">下载中心</a>
         <a href="#faq">常见问题</a>
       </nav>
-      <div style="display:flex; gap:8px;">
-        <a href="https://github.com/Wiatt1706/autoforge-studio-website" target="_blank" rel="noreferrer" class="btn btn-glass" style="padding:7px 13px; font-size:12.5px;">GitHub</a>
-        <a href="#download" class="btn btn-primary" style="padding:7px 14px; font-size:12.5px;">获取客户端</a>
-      </div>
-    </div>
-  </header>
+      <a href="#download" class="btn btn-primary btn-sm">免费下载</a>
+    </header>
+  </div>
 
   <main>
+    <!-- Hero -->
     <section class="hero">
       <div class="container">
-        <div class="eyebrow"><span class="pulse-dot"></span>私有部署桌面引擎 · 手机 4G/5G 原生伴侣 App · 极致克制的 IDEA 工程质感</div>
-        <h1>为真实桌面与网页打造的<br />专业数字员工底座</h1>
+        <div class="hero-pill">
+          <span class="pulse-dot"></span>
+          <span id="heroVersionPill">v2.2.1 正式版 · 本地离线引擎 · 双端自动升级</span>
+        </div>
+
+        <h1>
+          让桌面与网页工作流<br />
+          <span class="grad-text">像数字员工一样自主运转</span>
+        </h1>
+
         <p class="hero-sub">
-          集导演级高保真录制、智能浓缩冗余等待、防撞车并发队列、向日葵/ToDesk 硬件扫描码控制与手机远程截图反写于一体。在自己电脑上私有运行，随时随地用手机协同掌控。
+          融合高保真动作录制、离线视觉识别、多任务防冲突调度与手机实时协同。<br />
+          业务数据 100% 留存于本地电脑，零云端托管风险，安装即用。
         </p>
-        <div class="hero-actions">
-          <a href="#download" class="btn btn-primary">下载 Windows 桌面端</a>
-          <a href="#download" class="btn btn-glass">下载 Android 伴侣 APK</a>
-          <a href="#architecture" class="btn btn-glass">了解三端私有直连架构</a>
+
+        <div class="hero-cta">
+          <a id="heroWinBtn" href="#download" class="btn btn-primary btn-lg">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M3 5.5L10.8 4.4V11.6H3V5.5ZM11.8 4.25L21 3V11.6H11.8V4.25ZM3 12.5H10.8V19.65L3 18.55V12.5ZM11.8 12.5H21V21L11.8 19.8V12.5Z"/></svg>
+            <span id="heroWinText">下载 Windows 桌面版</span>
+          </a>
+          <a id="heroApkBtn" href="#download" class="btn btn-glass btn-lg">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="3"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
+            <span id="heroApkText">获取 Android 伴侣 App</span>
+          </a>
         </div>
+        <div class="hero-meta mono" id="heroMeta">支持 Windows 10 / 11 (64 位) 与 Android 10+ · 内置双端自动更新</div>
 
-        <!-- Interactive Live Showcase Frame -->
-        <div id="preview" class="glass studio-frame">
-          <div class="studio-chrome">
-            <div class="dots"><i></i><i></i><i></i><span class="mono" style="margin-left:8px; font-size:11.5px; color:var(--muted);">AutoForge Studio — Workbench</span></div>
-            <div class="demo-tabs" id="demoTabs">
-              <button class="demo-tab active" data-demo="0">导演级录制与视觉巡检</button>
-              <button class="demo-tab" data-demo="1">智能浓缩等待</button>
-              <button class="demo-tab" data-demo="2">向日葵远程控制</button>
-              <button class="demo-tab" data-demo="3">防撞车并发队列</button>
+        <!-- Dual-Device Interactive Studio + Phone Stage -->
+        <div class="stage-wrap">
+          <div class="studio-frame">
+            <div class="studio-bar">
+              <div class="win-dots"><span></span><span></span><span></span></div>
+              <div class="demo-tabs" id="demoTabs">
+                <button class="demo-tab active" data-demo="0">高保真导演录制</button>
+                <button class="demo-tab" data-demo="1">自适应加速引擎</button>
+                <button class="demo-tab" data-demo="2">视觉巡检与决策</button>
+                <button class="demo-tab" data-demo="3">防冲突并发调度</button>
+              </div>
+              <span class="mono" style="font-size:11px; color:var(--emerald);">● ENGINE READY</span>
             </div>
+            <div class="studio-body" id="demoBody"></div>
           </div>
-          <div class="studio-body" id="demoBody"></div>
-          <div class="studio-statusbar mono">
-            <div style="display:flex; gap:16px; flex-wrap:wrap;">
-              <span style="color:var(--emerald);">● ENGINE READY</span>
-              <span style="color:var(--emerald);">权限: 管理员 ✓</span>
-              <span>桌面锁: 空闲 · 后台并发: 2/4</span>
+
+          <!-- Floating Companion Phone Preview -->
+          <div class="phone-frame">
+            <div>
+              <div class="phone-notch"></div>
+              <div class="phone-hdr" style="margin-top:8px;">
+                <span style="font-weight:650; color:#fff;">AutoForge 伴侣</span>
+                <span class="mono" style="font-size:10px; color:var(--emerald);">● 已配对 PC</span>
+              </div>
             </div>
-            <div>设备码: pc_7a4f9b1c · Ctrl+K 全局搜索 · F12 急停</div>
-          </div>
-        </div>
-      </div>
-    </section>
 
-    <!-- 3-Project Ecosystem & Private PC Connection Flow -->
-    <section id="architecture">
-      <div class="container">
-        <div class="sec-head">
-          <div class="sec-kicker">Three-Project Architecture</div>
-          <h2>三大独立项目，如何用手机 APK 联网控制本地私有电脑？</h2>
-          <p>每个用户的数据与加密凭据都完全留在自己本地电脑，无需公网 IP、无需路由器端口映射，通过轻量云中继完成端到端 PIN 鉴权直连。</p>
-        </div>
-
-        <div class="grid-3">
-          <div class="glass card-pad">
-            <div class="icon-box">
-              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+            <div class="phone-card">
+              <div style="display:flex; justify-content:space-between; align-items:center;">
+                <span style="font-size:11.5px; font-weight:650; color:#e0f2fe;">📱 关键节点人工复核</span>
+                <span class="mono" style="font-size:10px; color:var(--amber);">待确认</span>
+              </div>
+              <div class="phone-shot">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="12" cy="12" r="3"/></svg>
+                <span>已截取目标局部画面</span>
+              </div>
+              <div style="font-size:11px; color:var(--muted); line-height:1.5;">
+                流程已精准暂停，手机端回复内容或一键审批后，PC 自动反写并无缝续跑。
+              </div>
+              <div class="phone-actions">
+                <div class="phone-btn phone-btn-ok">确认放行</div>
+                <div class="phone-btn phone-btn-sec">暂停排查</div>
+              </div>
             </div>
-            <div class="mono" style="font-size:11px; color:var(--sky); margin-bottom:4px;">PROJECT 01 · 私有桌面服务端</div>
-            <h3>Windows 桌面编辑器与执行引擎</h3>
-            <p>安装在用户自己的 Windows 电脑上，支持系统托盘静默常驻。负责高保真录制、Fernet 本地加密凭据库、离线 RapidOCR、Chrome CDP 接管与桌面并发互斥调度。</p>
-          </div>
 
-          <div class="glass card-pad">
-            <div class="icon-box" style="color:var(--violet);">
-              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="5" y="2" width="14" height="20" rx="3"/><path d="M12 18h.01"/></svg>
+            <div style="display:flex; justify-content:space-between; align-items:center; padding-top:6px; border-top:1px solid rgba(255,255,255,0.07); font-size:10.5px; color:var(--dim);">
+              <span>1 步扫码配对</span>
+              <span class="mono" style="color:var(--sky);">F12 远程急停</span>
             </div>
-            <div class="mono" style="font-size:11px; color:var(--violet); margin-bottom:4px;">PROJECT 02 · 原生手机客户端</div>
-            <h3>Android / iOS 手机伴侣 App</h3>
-            <p>基于 Capacitor 封装为可分发 APK。支持声音 + 锁屏通知强提醒，外出用 4G/5G 流量随时回复 PC 截取的局部画面、向消费型数据池补料、远程启停并管理多台电脑主机。</p>
-          </div>
-
-          <div class="glass card-pad">
-            <div class="icon-box" style="color:var(--emerald);">
-              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
-            </div>
-            <div class="mono" style="font-size:11px; color:var(--emerald); margin-bottom:4px;">PROJECT 03 · 官网与云端中继</div>
-            <h3>产品官网 + 零配置云中继中心</h3>
-            <p>官网托管于 Vercel Edge 提供客户端下载；轻量 Docker 云中继仅做加密信令与实时帧转发，PC 主动出站长连接自动穿透内网，密码与业务数据绝不落盘云端。</p>
-          </div>
-        </div>
-
-        <div class="flow-steps">
-          <div class="glass flow-card">
-            <span class="flow-num mono">STEP 01 · PC 端生成设备码</span>
-            <h4 style="font-size:14px; margin-bottom:6px;">本地电脑主动出站连云中继</h4>
-            <p style="font-size:12.5px; color:var(--muted);">用户启动桌面端后自动生成唯一设备码（如 <code class="mono" style="color:#7dd3fc;">pc_7a4f9b1c</code>）与 6 位安全口令 PIN，无需任何路由器配置。</p>
-          </div>
-          <div class="glass flow-card">
-            <span class="flow-num mono">STEP 02 · 手机 APK 一键绑定</span>
-            <h4 style="font-size:14px; margin-bottom:6px;">扫码 / 粘贴链接 / 输入设备码</h4>
-            <p style="font-size:12.5px; color:var(--muted);">从官网下载安装 Android APK，在主机管理中输入设备码 + 6 位 PIN（或粘贴配对链接），支持同时绑定办公室与家里多台私有电脑。</p>
-          </div>
-          <div class="glass flow-card">
-            <span class="flow-num mono">STEP 03 · 端到端安全协作</span>
-            <h4 style="font-size:14px; margin-bottom:6px;">4G/5G 实时截图反馈与数据池同步</h4>
-            <p style="font-size:12.5px; color:var(--muted);">云中继每次转发均强制通过 PC 本机 PIN 校验，手机回复的内容毫秒级直达 PC 并精准反写进目标输入框。</p>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Core Engineering Capabilities -->
-    <section id="features">
+    <!-- Trust Metrics Strip -->
+    <div class="trust-strip">
+      <div class="container">
+        <div class="trust-grid">
+          <div class="trust-item">
+            <div class="trust-val mono">100%</div>
+            <div class="trust-lbl">业务数据与凭据本地加密留存</div>
+          </div>
+          <div class="trust-item">
+            <div class="trust-val mono">&lt; 15ms</div>
+            <div class="trust-lbl">离线视觉锚点与文字识别响应</div>
+          </div>
+          <div class="trust-item">
+            <div class="trust-val mono">1 步</div>
+            <div class="trust-lbl">手机扫一扫二维码或粘贴即连</div>
+          </div>
+          <div class="trust-item">
+            <div class="trust-val mono">0 冲突</div>
+            <div class="trust-lbl">桌面互斥锁与后台多任务并行</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bento Core Capabilities -->
+    <section id="capabilities">
       <div class="container">
         <div class="sec-head">
-          <div class="sec-kicker">Engineering Craft</div>
-          <h2>为真实生产力打磨的 6 大底层引擎</h2>
-          <p>剔除华而不实的演示噱头，聚焦高保真录制、稳定复现、远程软件兼容与零冲突并发调度。</p>
+          <div class="sec-kicker">Core Architecture</div>
+          <h2>克制而极致，为真实生产桌面打磨</h2>
+          <p>剔除华而不实的堆砌，专注攻克自动化落地中的中文输入、视觉巡检、并发防撞车与人机协同难题。</p>
         </div>
 
-        <div class="grid-3">
-          <div class="glass card-pad">
-            <div class="icon-box">
-              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3" fill="currentColor"/></svg>
+        <div class="bento">
+          <div class="glass-card bento-card span-7">
+            <div>
+              <div class="icon-box">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.5" fill="currentColor"/></svg>
+              </div>
+              <h3>高保真导演级录制 · 录制中随时切入智能步骤</h3>
+              <p>操作一遍即自动生成可复用流程。原生捕获输入法真实上屏中文，并在录制悬浮条上随时插入「数据池取值」「离线 OCR 视觉巡检」「区域截图手机复核」，一次录完即可上线运行。</p>
             </div>
-            <h3>导演级高保真录制条</h3>
-            <p>Win11 深色圆角毛玻璃悬浮条，录制中可随时切入：区域截图发手机实时试跑、JSON 数据池多段精准反写、OCR 视觉巡检异常决策闭环与找图点击，中文输入法不录拼音。</p>
+            <div class="mini-visual mono" style="display:flex; flex-wrap:wrap; gap:8px; align-items:center; justify-content:space-between; color:#cbd5e1;">
+              <span><span style="color:#fb7185;">●</span> 录制中 · 5 步</span>
+              <span style="color:#38bdf8;">[插数据池]</span>
+              <span style="color:#fbbf24;">[视觉巡检]</span>
+              <span style="color:#c084fc;">[截图协助]</span>
+              <span style="color:#34d399;">[ESC 完成]</span>
+            </div>
           </div>
-          <div class="glass card-pad">
-            <div class="icon-box" style="color:var(--emerald);">
-              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+
+          <div class="glass-card bento-card span-5">
+            <div>
+              <div class="icon-box" style="color:var(--emerald); border-color:rgba(52,211,153,0.28); background:rgba(52,211,153,0.1);">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+              </div>
+              <h3>智能自适应视觉就绪引擎</h3>
+              <p>执行前自动感知目标窗口、局部视觉锚点与画面稳定态：页面就绪即刻推进，弱网或卡顿时自动耐心等待，兼顾速度与稳健。</p>
             </div>
-            <h3>智能时长浓缩（就绪即走）</h3>
-            <p>自动区分「人类思考发呆」与「网页/软件加载慢」。结合窗口轮询、局部视觉锚点 OpenCV 比对与画面帧稳定性监测：就绪秒过，慢加载则耐心等待上限。</p>
+            <div class="mini-visual">
+              <div style="display:flex; justify-content:space-between; color:#94a3b8;">
+                <span>目标控件就绪即执行</span>
+                <span class="mono" style="color:var(--emerald);">提速 85%+</span>
+              </div>
+              <div class="speed-bar"><div class="speed-fill"></div></div>
+              <div class="mono" style="font-size:10.5px; color:var(--dim);">原操作间隔 9.2s → 实际等待 0.42s</div>
+            </div>
           </div>
-          <div class="glass card-pad">
-            <div class="icon-box" style="color:var(--amber);">
-              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M6 8h.01M10 8h.01M14 8h.01M18 8h.01M8 12h.01M12 12h.01M16 12h.01M7 16h10"/></svg>
+
+          <div class="glass-card bento-card span-4">
+            <div>
+              <div class="icon-box" style="color:#c084fc; border-color:rgba(192,132,252,0.28); background:rgba(192,132,252,0.1);">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+              </div>
+              <h3>手机伴侣 · 关键节点人机协同</h3>
+              <p>遇到图形校验、风险审批或异常告警时，自动截取局部区域推送手机强提醒；回复内容或点选决策后，电脑端自动反写并继续执行。</p>
             </div>
-            <h3>向日葵 / ToDesk 硬件扫描码引擎</h3>
-            <p>自动识别 <code class="mono">AweSun / Sunlogin / ToDesk / RDP / VMware</code> 等远程窗口，无缝切换真实硬件 VK+Scancode 直打与远程剪贴板同步粘贴，连远端锁屏密码也能稳定输入。</p>
           </div>
-          <div class="glass card-pad">
-            <div class="icon-box" style="color:var(--violet);">
-              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+
+          <div class="glass-card bento-card span-4">
+            <div>
+              <div class="icon-box" style="color:var(--amber); border-color:rgba(251,191,36,0.28); background:rgba(251,191,36,0.1);">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+              </div>
+              <h3>离线视觉识字与全栈桌面兼容</h3>
+              <p>内置离线高精度 OCR 与图像模板匹配，同时覆盖现代浏览器 DOM、Windows 原生控件树及远程虚拟桌面环境，不依赖外网识字接口。</p>
             </div>
-            <h3>防撞车桌面互斥 + 优先级队列</h3>
-            <p>智能划分「独占桌面键鼠」与「后台安全并发」双通道。多个定时计划同秒触发绝不抢鼠标，自动按 P1~P9 优先级排队接力，支持插队与取消。</p>
           </div>
-          <div class="glass card-pad">
-            <div class="icon-box">
-              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>
+
+          <div class="glass-card bento-card span-4">
+            <div>
+              <div class="icon-box">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+              </div>
+              <h3>防撞车并发调度与本地加密库</h3>
+              <p>自动区分独占桌面任务与后台无头任务，多定时任务并行井然有序；账号口令与敏感配置全程加密留存于本机硬盘。</p>
             </div>
-            <h3>消费型动态配置数据池</h3>
-            <p>原生支持中文字段 JSON（如 <code class="mono">{{pool_item.连接地址}}</code>）、用完即消 / 循环 / 随机三种策略，手机端与桌面端实时同步批量增补，池空自动优雅收尾。</p>
-          </div>
-          <div class="glass card-pad">
-            <div class="icon-box" style="color:var(--rose);">
-              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
-            </div>
-            <h3>IDEA 级静态体检与热修调试</h3>
-            <p>运行前自动体检选择器、图像模板、数据池余量、加密凭据与 Python 语法；调试出错冻结现场，修改保存后可原地热重载重试当前步骤。</p>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- 6 Standard Blueprints Explorer -->
-    <section id="blueprints">
+    <!-- Industry Scenarios -->
+    <section id="scenarios">
       <div class="container">
         <div class="sec-head">
-          <div class="sec-kicker">Standard Blueprints</div>
-          <h2>内置 6 套开箱标准案例，覆盖全场景最佳实践</h2>
-          <p>安装桌面端后可在「标准案例库」一键导入并附带样本数据池，快速改造为你的专属自动化流程。</p>
+          <div class="sec-kicker">Built-in Solutions</div>
+          <h2>内置 6 套开箱行业范本，即装即用</h2>
+          <p>覆盖企业办公、数据录入、系统巡检与 AI 结构化提取，一键导入工作台即可按需微调。</p>
         </div>
 
         <div class="seg-bar" id="bpTabs">
-          <button class="seg-btn active" data-bp="0">01 网页登录 + 手机反写</button>
-          <button class="seg-btn" data-bp="1">02 数据池多段录入</button>
-          <button class="seg-btn" data-bp="2">03 视觉巡检 + 手机决策</button>
-          <button class="seg-btn" data-bp="3">04 桌面 UIA 日报</button>
-          <button class="seg-btn" data-bp="4">05 Python SDK 采集</button>
-          <button class="seg-btn" data-bp="5">06 AI 视觉结构化提取</button>
+          <button class="seg-btn active" data-bp="0">01 自动登录与人工复核</button>
+          <button class="seg-btn" data-bp="1">02 ERP 多段表单批量录入</button>
+          <button class="seg-btn" data-bp="2">03 视觉巡检与异常决策</button>
+          <button class="seg-btn" data-bp="3">04 跨软件桌面日报汇总</button>
+          <button class="seg-btn" data-bp="4">05 网页采集与数据回灌</button>
+          <button class="seg-btn" data-bp="5">06 AI 非标单据结构化</button>
         </div>
 
-        <div class="glass bp-panel" id="bpPanel"></div>
+        <div class="glass-card bp-panel" id="bpPanel"></div>
       </div>
     </section>
 
-    <!-- Download & Cloud Deployment -->
+    <!-- 3-Step Companion Experience -->
+    <section id="companion">
+      <div class="container">
+        <div class="sec-head">
+          <div class="sec-kicker">Seamless Pairing</div>
+          <h2>电脑与手机，三步极简协同</h2>
+          <p>告别繁琐网络参数，扫码即连，随时随地掌握数字员工运行状态。</p>
+        </div>
+
+        <div class="steps-3">
+          <div class="glass-card step-card">
+            <div class="step-num mono">STEP 01</div>
+            <h3 style="font-size:16.5px; margin-bottom:8px;">安装桌面端并开启工作台</h3>
+            <p style="font-size:13px; color:var(--muted);">双击运行安装向导，系统托盘静默常驻，内置标准案例与高保真录制引擎。</p>
+          </div>
+          <div class="glass-card step-card">
+            <div class="step-num mono">STEP 02</div>
+            <h3 style="font-size:16.5px; margin-bottom:8px;">手机 1 步扫码或粘贴即连</h3>
+            <p style="font-size:13px; color:var(--muted);">打开 Android 伴侣 App，点「扫一扫」扫描电脑端二维码（或一键粘贴配对链接），自动完成安全口令校验。</p>
+          </div>
+          <div class="glass-card step-card">
+            <div class="step-num mono">STEP 03</div>
+            <h3 style="font-size:16.5px; margin-bottom:8px;">实时接收审批与远程掌控</h3>
+            <p style="font-size:13px; color:var(--muted);">外出时手机即时收到截图复核提醒，一键放行、追加数据池任务或触发全局急停。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Flagship Dual Download Center -->
     <section id="download">
       <div class="container">
         <div class="sec-head">
-          <div class="sec-kicker">Download & Auto-Update</div>
-          <h2>获取 AutoForge Studio 双端正式安装包</h2>
-          <p id="releaseBanner">自动同步 GitHub Releases 最新版本；已安装的 Windows 桌面端与 Android 手机端均支持应用内自动检测并一键升级。</p>
+          <div class="sec-kicker">Download Center</div>
+          <h2>立即下载 AutoForge Studio</h2>
+          <p id="releaseBanner">双端均内置自动版本检测与一键平滑升级，保留全部历史流程与配置数据。</p>
         </div>
 
-        <div class="grid-3">
-          <div class="glass dl-card">
+        <div class="dl-grid">
+          <!-- Windows Card -->
+          <div class="glass-card dl-card dl-card-featured">
             <div>
-              <span class="mono" style="font-size:11px; color:var(--sky);">WINDOWS 10 / 11 (x64 · .EXE 安装包)</span>
-              <h3 style="font-size:18px; margin:6px 0;">AutoForge 桌面服务端</h3>
-              <p id="winMeta" style="font-size:12.5px; color:var(--dim);">v2.2.0 · 标准安装向导 · 升级自动保留全部历史数据</p>
+              <span class="dl-badge mono" style="background:rgba(56,189,248,0.14); color:#7dd3fc; border:1px solid rgba(56,189,248,0.3);">WINDOWS 10 / 11 · 64 位安装版</span>
+              <h3 style="font-size:21px; font-weight:700; margin-bottom:4px;">AutoForge Studio 桌面端</h3>
+              <p id="winMeta" class="mono" style="font-size:12px; color:var(--muted);">v2.2.1 · 标准安装向导 (.exe)</p>
               <ul class="dl-list">
-                <li>内置 Python 运行时、离线 RapidOCR + OpenCV 与 Chrome CDP</li>
-                <li>包含高保真导演录制条、6 套标准案例与系统托盘静默运行</li>
-                <li>已安装客户端检测到新版本自动弹窗，SHA256 校验一键升级</li>
+                <li>内置完整运行环境与离线 OCR 视觉模型，免配依赖</li>
+                <li>支持系统托盘静默运行、全局热键与管理员模式</li>
+                <li>内置安全更新检测，后续新版一键覆盖升级零丢数据</li>
               </ul>
             </div>
-            <a id="winDlBtn" href="https://github.com/Wiatt1706/autoforge-studio/releases/latest" target="_blank" rel="noreferrer" class="btn btn-primary">下载 Windows 安装包 (.exe)</a>
+            <div>
+              <a id="winDlBtn" href="https://github.com/Wiatt1706/autoforge-studio/releases/latest" class="btn btn-primary btn-lg" style="width:100%;">
+                下载 Windows 安装包 (.exe)
+              </a>
+              <div class="sha-bar mono" id="winShaBar" style="display:none;">
+                <span id="winShaText">SHA-256: ...</span>
+                <button type="button" class="sha-copy" id="winShaCopy">复制校验码</button>
+              </div>
+            </div>
           </div>
 
-          <div class="glass dl-card">
+          <!-- Android Card -->
+          <div class="glass-card dl-card">
             <div>
-              <span class="mono" style="font-size:11px; color:var(--emerald);">ANDROID 10+ (.APK 原生安装包)</span>
-              <h3 style="font-size:18px; margin:6px 0;">AutoForge 手机伴侣 App</h3>
-              <p id="apkMeta" style="font-size:12.5px; color:var(--dim);">v2.2.0 · Capacitor 原生封装 · 局域网直连 & 4G/5G 中继</p>
+              <span class="dl-badge mono" style="background:rgba(52,211,153,0.12); color:#6ee7b7; border:1px solid rgba(52,211,153,0.28);">ANDROID 10+ · 原生安装包</span>
+              <h3 style="font-size:21px; font-weight:700; margin-bottom:4px;">AutoForge 手机伴侣 App</h3>
+              <p id="apkMeta" class="mono" style="font-size:12px; color:var(--muted);">v2.2.1 · Android 客户端 (.apk)</p>
               <ul class="dl-list">
-                <li>首次打开自动引导绑定私有电脑，支持一键连通性测试</li>
-                <li>实时接收 PC 局部截图强提醒通知，反馈后自动反写目标框</li>
-                <li>App 内独立自动检查新版 APK，覆盖升级保留已绑定主机</li>
+                <li>内置相机扫码配对与一键剪贴板粘贴直连，告别手输参数</li>
+                <li>支持局部截图实时强提醒通知、快捷回复反写与多选决策</li>
+                <li>支持多台电脑自由切换、数据池随手补料与独立检查更新</li>
               </ul>
             </div>
-            <a id="apkDlBtn" href="https://github.com/Wiatt1706/autoforge-studio/releases/latest" target="_blank" rel="noreferrer" class="btn btn-glass">下载 Android 客户端 (.apk)</a>
-          </div>
-
-          <div class="glass dl-card">
             <div>
-              <span class="mono" style="font-size:11px; color:var(--violet);">DOCKER · 512MB VPS</span>
-              <h3 style="font-size:18px; margin:6px 0;">多用户云端中继服务</h3>
-              <p style="font-size:12.5px; color:var(--dim);">开源 FastAPI + WebSocket 零配置内网穿透枢纽</p>
-              <pre class="mono" style="margin-top:14px;">git clone https://github.com/Wiatt1706/autoforge-studio.git
-cd autoforge-studio/cloud-relay
-docker compose up -d --build</pre>
+              <a id="apkDlBtn" href="https://github.com/Wiatt1706/autoforge-studio/releases/latest" class="btn btn-glass btn-lg" style="width:100%;">
+                下载 Android 伴侣 (.apk)
+              </a>
+              <div class="sha-bar mono" id="apkShaBar" style="display:none;">
+                <span id="apkShaText">SHA-256: ...</span>
+                <button type="button" class="sha-copy" id="apkShaCopy">复制校验码</button>
+              </div>
             </div>
-            <a href="#architecture" class="btn btn-glass">查看中继接入说明</a>
           </div>
         </div>
-        <div id="releaseNotesBox" class="glass" style="display:none; margin-top:18px; padding:16px 20px; border-radius:16px;">
-          <div style="display:flex; justify-content:space-between; align-items:center; gap:12px; margin-bottom:8px;">
-            <span class="mono" id="releaseNotesTitle" style="font-size:12px; color:var(--sky); font-weight:600;">最新版本更新日志</span>
-            <a id="releaseAllLink" href="https://github.com/Wiatt1706/autoforge-studio/releases" target="_blank" rel="noreferrer" style="font-size:12px; color:var(--muted);">查看全部历史版本 ↗</a>
+
+        <div id="releaseNotesBox" class="glass-card release-note-box">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:12px; margin-bottom:6px;">
+            <span class="mono" id="releaseNotesTitle" style="font-size:12px; color:var(--sky); font-weight:600;">最新版本亮点</span>
+            <span class="mono" id="releaseDateBadge" style="font-size:11px; color:var(--dim);"></span>
           </div>
-          <pre id="releaseNotesText" style="margin:0; white-space:pre-wrap; font-family:inherit; font-size:12.5px; color:var(--muted); line-height:1.7;"></pre>
+          <p id="releaseNotesText" style="font-size:13px; color:var(--muted); line-height:1.75; white-space:pre-wrap;"></p>
         </div>
       </div>
     </section>
 
-    <!-- FAQ -->
+    <!-- Clean FAQ -->
     <section id="faq">
       <div class="container">
         <div class="sec-head">
           <div class="sec-kicker">FAQ</div>
           <h2>常见问题</h2>
         </div>
-        <div class="faq-list">
-          <div class="glass faq-item">
-            <h4>多个定时器同时到点，会互相抢鼠标导致混乱吗？</h4>
-            <p>不会。引擎内置「独占桌面键鼠互斥锁 + 优先级排队机制」，同一时刻全机严格只运行 1 个操作桌面的任务，后触发的自动按优先级排队接力；而纯接口/无头抓取等后台任务可真正并发执行。</p>
+        <div class="faq-grid">
+          <div class="glass-card faq-item">
+            <h4>多个定时任务同时触发会互相抢占鼠标吗？</h4>
+            <p>不会。引擎内置桌面独占互斥锁与优先级队列，同一时刻严格只执行 1 个桌面操控任务，其余自动排队接力；纯后台无头采集任务则并行提速执行。</p>
           </div>
-          <div class="glass faq-item">
-            <h4>向日葵、ToDesk 等远程软件里的输入框能控制吗？</h4>
-            <p>完全支持。以管理员身份启动 AutoForge 后，检测到前台为向日葵（<code class="mono">AweSun.exe</code>）等远程工具时会自动升级为「硬件扫描码直打 + 远程剪贴板同步粘贴」，连远程锁屏密码也可稳定输入。</p>
+          <div class="glass-card faq-item">
+            <h4>我的业务数据与登录密码会上传到云端吗？</h4>
+            <p>不会。所有流程编排、业务数据池与加密凭据均仅保存在你的本地电脑中，不经第三方业务服务器留存，安全可控。</p>
           </div>
-          <div class="glass faq-item">
-            <h4>手机 App 通过公网连我的私有电脑安全吗？</h4>
-            <p>所有密码使用 Fernet 算法仅加密存储在你的本地电脑硬盘；云中继只做实时转发不保存业务数据，且开启公网/中继时强制启用 6 位动态 PIN 鉴权，未经授权无法访问任何接口或截图。</p>
+          <div class="glass-card faq-item">
+            <h4>手机端如何快速绑定我的电脑？</h4>
+            <p>在电脑端工作台点击右上角「手机伴侣」弹出二维码，打开手机伴侣 App 点击「扫一扫电脑二维码」（或一键复制粘贴配对链接），即可自动完成安全鉴权与连接。</p>
           </div>
-          <div class="glass faq-item">
-            <h4>录制时思考发呆的等待时间会被原样重播吗？</h4>
-            <p>不会。智能自适应等待会结合窗口出现轮询、局部视觉锚点比对与画面帧稳定监测——如果页面已就绪会立即执行跳过发呆时间；若网络慢或电脑卡顿则会耐心等到目标加载完成。</p>
+          <div class="glass-card faq-item">
+            <h4>后续发布新版本需要重新配置历史流程吗？</h4>
+            <p>完全不需要。用户数据独立存放于系统个人数据目录，点击软件内更新弹窗一键覆盖升级后，所有历史流程、数据池、定时任务与已绑定设备均完整保留。</p>
           </div>
         </div>
       </div>
@@ -509,135 +1110,143 @@ docker compose up -d --build</pre>
 
   <footer>
     <div class="container foot-inner">
-      <div>AutoForge Studio · 新一代桌面与网页自动化数字员工平台</div>
-      <div class="mono">Engineered with IDEA Restraint · Hosted on Vercel</div>
+      <div>© 2026 AutoForge Studio · 新一代本地优先桌面与跨端数字员工平台</div>
+      <div class="mono">Local-First · Privacy by Design</div>
     </div>
   </footer>
 
   <script>
     const DEMOS = [
       {
-        leftTitle: '悬浮导演录制条 · 录制中无缝注入智能步骤',
         steps: [
-          { n: '1', t: '左键点击「向日葵连接地址框」(694, 305)', tag: '视觉锚点 ✓' },
-          { n: '2', t: '📦 取数据池「连接数据」下一条', tag: 'JSON 中文字段' },
-          { n: '3', t: '填入动态数据 {{pool_item.连接地址}}', tag: '精准定点分段' },
-          { n: '4', t: '👁️ RapidOCR 读屏巡检 → 异常关键字判断', tag: 'IF 手机多选决策' },
-          { n: '5', t: '📱 局部截图推送手机客户端并自动反写', tag: '录制中实时试跑' },
+          { n: '1', t: '激活业务系统主窗口并定位客户单号输入框', tag: '视觉锚点 ✓' },
+          { n: '2', t: '从消费型数据池取出下一条待处理订单 JSON', tag: '用完即消' },
+          { n: '3', t: '精准分段填入多段表单字段与中文备注', tag: '原汁中文' },
+          { n: '4', t: '截取风控复核区域推送手机伴侣并等待确认', tag: '手机实时反写' },
+          { n: '5', t: '提交表单并记录审计日志，自动继续下一单', tag: '闭环完成' },
         ],
-        rightTitle: 'Win11 深色圆角毛玻璃控制条',
-        rightDesc: '零卡顿后台轮询，所有弹窗底部按钮高 DPI 固定永不截断；录制中文直接读取 UIA 真实上屏汉字，不再录下拼音字母。',
-        code: '● 录制·5步  |  📱 截图协助  |  📦 插数据池  |  👁️ 视觉巡检  |  🔑 插变量  |  ✓ 完成 (ESC)',
+        summary: '导演级悬浮控制条 · 录制中随时插数据池 / 视觉巡检 / 截图复核',
+        metric: '零代码上手 · 高保真回放',
       },
       {
-        leftTitle: '智能自适应等待 · 去发呆冗余，护慢加载',
         steps: [
-          { n: '1', t: '点击「远程连接」按钮', tag: '0.18s' },
-          { n: '2', t: '⚡ 智能等待（原录 9.2s · 窗口出现即走）', tag: '实耗 1.4s · 省 7.8s' },
-          { n: '3', t: '切换窗口「^\\d[\\d\\s]{5,}$」(AweSun.exe)', tag: '动态会话泛化' },
-          { n: '4', t: '⚡ 智能等待（原录 6.5s · 视觉锚点就绪即走）', tag: '实耗 0.3s · 省 6.2s' },
+          { n: '1', t: '触发目标页面跳转并进入自适应等待引擎', tag: '前瞻检测' },
+          { n: '2', t: '监测目标窗口句柄出现与关键按钮视觉渲染', tag: '< 15ms 匹配' },
+          { n: '3', t: '画面进入稳定态，自动跳过人工录制思考停顿', tag: '实耗 0.42s' },
+          { n: '4', t: '弱网或系统卡顿场景自动延长守候直至控件可点', tag: '稳健防点空' },
         ],
-        rightTitle: '三层前瞻就绪检测机制',
-        rightDesc: '执行等待前自动查看下一步需求：若下一步需切窗口则轮询窗口出现；若有点击锚点则 <8ms OpenCV 局部比对控件渲染；通用场景监测画面帧稳定，绝不盲目加速导致点空。',
-        code: '⚡ 智能浓缩等待：目标窗口已就绪 (420ms，原录 9200ms，省时 8.8s)',
+        summary: '智能自适应等待 · 自动剔除冗余停顿，同时守护慢加载页面',
+        metric: '平均提速 85%+',
       },
       {
-        leftTitle: '向日葵 / ToDesk / RDP 远程桌面专属输入链',
         steps: [
-          { n: '1', t: '检测到前台进程 AweSun.exe（远程桌面）', tag: '自动识别 ✓' },
-          { n: '2', t: 'ASCII / 锁屏密码 CGGE6688 → 硬件扫描码直打', tag: 'VK + Scancode + Shift' },
-          { n: '3', t: '中文内容 → 剪贴板 220ms 远程同步 + 硬件 Ctrl+V', tag: 'remote_paste' },
-          { n: '4', t: '远程点击自动增加 55ms 悬停同步 + 48ms 按压', tag: '零漏点' },
+          { n: '1', t: '定时置顶监控终端窗口并执行离线 OCR 识字', tag: '100% 离线' },
+          { n: '2', t: '条件分支自动比对「异常 / 失败 / 超时」关键字', tag: 'IF 路由' },
+          { n: '3', t: '异常分支：截取现场高清图片并推送手机多选决策', tag: '强提醒通知' },
+          { n: '4', t: '正常分支：静默写入健康巡检日志，零打扰', tag: '无人值守' },
         ],
-        rightTitle: '解决虚拟远程窗口丢弃合成输入的内核难题',
-        rightDesc: '常规自动化使用的 KEYEVENTF_UNICODE 会被远程软件直接忽略。AutoForge 自动切换硬件 VK+扫描码并检测管理员权限，彻底打通远端锁屏与业务系统输入框。',
-        code: 'mode="auto" -> foreground=AweSun.exe -> hardware_scancode(VK+Shift) + remote_sync_paste',
+        summary: '视觉巡检闭环 · 离线高速识字 + 异常即时手机介入决策',
+        metric: '7×24h 自动值守',
       },
       {
-        leftTitle: '桌面独占互斥锁 + 后台多任务真并发',
         steps: [
-          { n: '▶', t: '桌面独占槽位：案例02 · 多段工单录入', tag: 'RUNNING · 独占键鼠' },
-          { n: '#1', t: '定时任务 · 每日财务核对（撞车自动排队）', tag: 'QUEUED · P1 紧急' },
-          { n: '#2', t: '定时任务 · 视觉巡检告警', tag: 'QUEUED · P5 普通' },
-          { n: '⚡', t: '后台安全并发：Python 网页采集 + AI 提取', tag: 'PARALLEL · 2/4 并发' },
+          { n: '▶', t: '桌面独占槽位：ERP 多段订单批量录入', tag: '运行中 · 独占键鼠' },
+          { n: '#1', t: '定时巡检：财务系统状态视觉核对', tag: '自动排队 · P1' },
+          { n: '#2', t: '定时报表：跨系统每日汇总归档', tag: '自动排队 · P5' },
+          { n: '⚡', t: '后台安全并发：无头网页数据采集与结构化提取', tag: '并行 2/4 槽位' },
         ],
-        rightTitle: '再多定时器同时触发也井然有序',
-        rightDesc: '引擎自动识别流程是否碰触物理键鼠。独占桌面任务按 P1~P9 优先级排队接力，支持一键插队置顶与取消；后台无头采集与 HTTP 任务并发运行互不阻塞。',
-        code: 'desktop_busy=true | queued=2 (P1, P5) | background_workers=2/4',
+        summary: '防冲突调度引擎 · 桌面任务排队不打架，后台任务真正并发',
+        metric: '支持插队与 F12 急停',
       },
     ]
 
-    const BLUEPRINTS = [
+    const SCENARIOS = [
       {
-        title: '案例 01 · 网页自动登录 + 区域截图手机反馈反写',
-        desc: '通过 Chrome CDP 接管已登录浏览器并注入 Fernet 加密密码；遇到图形验证或风控提示时仅截取局部区域推至手机强提醒，回复后自动反写并校验登录态。',
-        tags: ['Chrome CDP', '加密凭据', '区域截图反写', 'DOM 校验'],
-        steps: ['连接本机 Chrome (CDP 9222) 保留登录态', '注入 {{username}} 与 {{secret.demo_web_password}}', '截取验证区域推送手机并自动反写输入框', '点击登录并等待后台首页元素可见'],
+        title: '01 · 业务系统自动登录与手机实时复核',
+        desc: '接管本机浏览器保留登录态，自动填充本地加密凭据；遇到动态校验或二次风控时仅截取局部画面推送手机，回复后自动反写并校验登录成功。',
+        tags: ['本地加密凭据', '浏览器态接管', '局部截图复核', '自动状态校验'],
+        steps: ['接管已登录工作浏览器并打开目标系统', '自动注入本地加密库中的账号与口令', '遇图形校验自动截屏推手机，回复即反写', '校验首页元素就绪后进入后续业务流程'],
       },
       {
-        title: '案例 02 · 数据池用完即消 + 多段输入框批量录入',
-        desc: '自动配套 JSON 消费池，循环取出每条记录，精准点击复合多段输入框的每一分段坐标写入且关闭 Ctrl+A 误清，池空自动优雅收尾。',
-        tags: ['消费型数据池', '多段坐标反写', '中文/英文 JSON', '防风控随机停顿'],
-        steps: ['置顶目标业务软件并开启循环', 'pool_pop 取出下一条 JSON 记录（用完即消）', '精准定点写入多段输入框第 1 段与第 2 段', '随机节流停顿并提交，池空优雅结束'],
+        title: '02 · ERP 多段表单与消费型数据池批量录入',
+        desc: '从批量导入的数据池中逐条取出结构化记录（用完自动标记已消费），精准定点写入复合多段输入框，池空自动优雅收尾，杜绝重复录单。',
+        tags: ['消费型数据池', '精准分段写入', '中文 JSON 字段', '防重复录入'],
+        steps: ['激活目标业务客户端并开启批量循环', '数据池自动弹出下一条待录入订单记录', '精准定位多段输入框并写入各分段字段', '智能节流提交，池中记录耗尽自动完成'],
       },
       {
-        title: '案例 03 · 桌面视觉巡检 + RapidOCR 识字 + 异常手机决策',
-        desc: '定时激活目标窗口并用 100% 离线 RapidOCR 读取画面文字，IF 条件命中异常关键字即刻截屏推手机多选决策，正常则输出健康日志。',
-        tags: ['离线 RapidOCR', 'IF 条件分支', '手机多选决策', '录制中一键生成'],
-        steps: ['激活待巡检窗口并 RapidOCR 读取全区域文字', 'IF 判断是否命中「异常 / 失败 / 断开 / Error」', '异常分支：截屏留档 → 推送手机端三选一决策', '正常分支：输出健康巡检日志'],
+        title: '03 · 桌面视觉巡检 + 离线识字 + 异常手机决策',
+        desc: '按设定周期自动巡检监控画面，离线 OCR 实时读取屏幕状态文字；一旦命中预设异常关键字即刻截屏推送手机三选一决策，正常则静默记账。',
+        tags: ['离线高精度 OCR', '条件分支判断', '手机多选决策', '录制中一键配置'],
+        steps: ['按计划激活巡检窗口并扫描目标区域文字', '自动判断是否包含异常、断开、超时等关键字', '命中异常：截屏留档并推送手机端决策放行', '状态正常：记录健康日志并等待下轮巡检'],
       },
       {
-        title: '案例 04 · 跨软件桌面 UIA 精准操控（开箱可跑）',
-        desc: '零外部依赖即可本机实跑的桌面范本：Python 表达式计算时间、启动记事本、置顶窗口并用防输入法乱码 Unicode 引擎写入中文报告。',
-        tags: ['开箱即跑', 'Win32 Unicode', '窗口等待', 'UIA 控件树'],
-        steps: ['Python 表达式动态生成当前时间戳', '启动目标桌面软件并等待窗口就绪', '防输入法乱码拟真写入多行中文报告', '输出执行回执到实时审计日志'],
+        title: '04 · 跨软件桌面日报自动汇总与输出',
+        desc: '稳定操控原生 Windows 客户端与办公软件，自动采集关键运行指标、生成标准化时间戳报告并完成归档，彻底释放重复手工整理时间。',
+        tags: ['原生桌面操控', '防输入法乱码', '动态时间计算', '全程审计日志'],
+        steps: ['自动计算统计周期与当前时间戳变量', '启动目标桌面应用并智能等待主界面就绪', '原汁原味写入多行中文汇总报告内容', '保存归档并输出完整步级执行审计记录'],
       },
       {
-        title: '案例 05 · Python 动态脚本：网页采集 → 数据池回灌 → 手机审批',
-        desc: '全代码模式范本，利用内置 ctx SDK 完成无头浏览器 JS 结构化采集、可选手机复核确认以及自动回灌下游数据池，享受后台安全并发。',
-        tags: ['全功能 ctx SDK', '后台安全并发', 'JS 抽取', '数据回灌'],
-        steps: ['ctx.web.connect(headless=True) 后台并发启动', 'ctx.web.eval_js() 一次性抽取页面结构化字段', '可选 ctx.approval.request() 手机端复核确认', 'ctx.pool.push() 批量写入下游数据池'],
+        title: '05 · 网页结构化采集与下游数据池自动回灌',
+        desc: '支持可视化步骤与全代码脚本无缝混编，后台静默并发采集多页结构化数据，按需经手机端快速抽检确认后自动回灌下游数据池供桌面流程消费。',
+        tags: ['后台安全并发', '结构化抽取', '可视化/脚本混编', '数据自动回灌'],
+        steps: ['后台并发启动无头浏览器采集目标数据', '一键提取表格与卡片中的结构化业务字段', '按需推送摘要到手机端一键复核确认', '批量写入下游消费池，串联全自动流水线'],
       },
       {
-        title: '案例 06 · AI 视觉定位 + 大模型结构化提取闭环',
-        desc: '先离线 RapidOCR 提取非标文字再交由 OpenAI / DeepSeek / Gemini / 本地 Ollama 输出严格 JSON 并入池，同时支持多模态 AI 视觉兜底点击动态按钮。',
-        tags: ['AI 结构化 JSON', 'AI 视觉识图', '本地 Ollama', '自动归档'],
-        steps: ['RapidOCR 离线读取复杂非标界面文字', 'ai_ask (expect_json=true) 提取严格 JSON 字典', 'pool_push 自动归档结构化记录供下游消费', '按需启用 ai_vision 多模态识图点击兜底'],
+        title: '06 · 多模态 AI 非标单据提取与视觉兜底',
+        desc: '面对排版多变的非标界面或票据截图，先离线识字再接入云端或本地私有大模型提取严格结构化 JSON，并可在界面改版时启用 AI 视觉智能定位按钮。',
+        tags: ['AI 结构化提取', '私有模型兼容', '视觉兜底定位', '自动入池归档'],
+        steps: ['离线提取复杂非标界面或单据区域文字', '调用大模型按严格 JSON 规范提炼关键字段', '将提炼结果自动入池供下游系统直接消费', '界面动态变化时自动启用 AI 视觉定位兜底'],
       },
     ]
 
     function renderDemo(idx) {
       const d = DEMOS[idx]
       document.getElementById('demoBody').innerHTML = `
-        <div class="sub-box">
-          <div style="font-size:12px; font-weight:600; color:#bae6fd; margin-bottom:12px;">${d.leftTitle}</div>
-          ${d.steps.map(s => `<div class="step-row"><span class="step-idx mono">${s.n}</span><span style="min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${s.t}</span><span class="pill-tag mono">${s.tag}</span></div>`).join('')}
+        <div class="step-list">
+          ${d.steps.map(s => `
+            <div class="step-row">
+              <span class="step-badge mono">${s.n}</span>
+              <span class="step-title">${s.t}</span>
+              <span class="step-chip mono">${s.tag}</span>
+            </div>
+          `).join('')}
         </div>
-        <div class="sub-box" style="display:flex; flex-direction:column; justify-content:space-between; gap:14px;">
-          <div>
-            <div style="font-size:14.5px; font-weight:600; color:#fff; margin-bottom:8px;">${d.rightTitle}</div>
-            <p style="font-size:13px; color:var(--muted); line-height:1.75;">${d.rightDesc}</p>
-          </div>
-          <pre class="mono" style="margin:0; font-size:11.5px; color:#7dd3fc;">${d.code}</pre>
+        <div class="studio-footer-bar">
+          <span>${d.summary}</span>
+          <span class="mono" style="color:#7dd3fc; flex-shrink:0;">${d.metric}</span>
         </div>
       `
     }
 
     function renderBp(idx) {
-      const b = BLUEPRINTS[idx]
+      const b = SCENARIOS[idx]
       document.getElementById('bpPanel').innerHTML = `
         <div>
-          <h3 style="font-size:17.5px; font-weight:600; margin-bottom:10px;">${b.title}</h3>
-          <p style="font-size:13.5px; color:var(--muted); line-height:1.75; margin-bottom:16px;">${b.desc}</p>
+          <h3 style="font-size:19px; font-weight:680; letter-spacing:-0.02em; margin-bottom:10px;">${b.title}</h3>
+          <p style="font-size:13.5px; color:var(--muted); line-height:1.8; margin-bottom:18px;">${b.desc}</p>
           <div style="display:flex; flex-wrap:wrap; gap:8px;">
-            ${b.tags.map(t => `<span class="mono" style="font-size:11px; padding:4px 10px; border-radius:8px; background:rgba(255,255,255,0.05); border:1px solid rgba(255,255,255,0.08); color:#cbd5e1;">${t}</span>`).join('')}
+            ${b.tags.map(t => `<span class="mono" style="font-size:11px; padding:4px 10px; border-radius:8px; background:rgba(56,189,248,0.08); border:1px solid rgba(56,189,248,0.2); color:#bae6fd;">${t}</span>`).join('')}
           </div>
         </div>
-        <div>
-          ${b.steps.map((s, i) => `<div class="step-row"><span class="step-idx mono">${i + 1}</span><span>${s}</span></div>`).join('')}
+        <div class="step-list">
+          ${b.steps.map((s, i) => `
+            <div class="step-row">
+              <span class="step-badge mono">${i + 1}</span>
+              <span class="step-title" style="white-space:normal;">${s}</span>
+            </div>
+          `).join('')}
         </div>
       `
     }
+
+    // Mouse-tracking glass spotlight refraction on cards
+    document.querySelectorAll('.glass-card').forEach((card) => {
+      card.addEventListener('pointermove', (e) => {
+        const rect = card.getBoundingClientRect()
+        card.style.setProperty('--mx', `${e.clientX - rect.left}px`)
+        card.style.setProperty('--my', `${e.clientY - rect.top}px`)
+      })
+    })
 
     document.getElementById('demoTabs').addEventListener('click', (e) => {
       const btn = e.target.closest('.demo-tab')
@@ -658,17 +1267,24 @@ docker compose up -d --build</pre>
     renderDemo(0)
     renderBp(0)
 
-    // Automatically hydrate real .exe & .apk direct download links via Vercel Edge /api/latest (zero GitHub rate limit!)
+    // Hydrate real latest Windows .exe & Android .apk direct downloads via /api/latest
     ;(async function syncLatestRelease() {
-      const winBtn = document.getElementById('winDlBtn')
-      const apkBtn = document.getElementById('apkDlBtn')
-      const winMeta = document.getElementById('winMeta')
-      const apkMeta = document.getElementById('apkMeta')
-      const banner = document.getElementById('releaseBanner')
-      const notesBox = document.getElementById('releaseNotesBox')
-      const notesTitle = document.getElementById('releaseNotesTitle')
-      const notesText = document.getElementById('releaseNotesText')
       const fmtMB = (bytes) => (bytes > 0 ? `${(bytes / (1024 * 1024)).toFixed(1)} MB` : '')
+      const bindSha = (barId, txtId, copyId, sha) => {
+        if (!sha) return
+        const bar = document.getElementById(barId)
+        const txt = document.getElementById(txtId)
+        const btn = document.getElementById(copyId)
+        if (bar && txt && btn) {
+          txt.textContent = `SHA-256: ${sha.slice(0, 16)}...${sha.slice(-8)}`
+          bar.style.display = 'flex'
+          btn.onclick = () => {
+            navigator.clipboard.writeText(sha)
+            btn.textContent = '已复制 ✓'
+            setTimeout(() => (btn.textContent = '复制校验码'), 1800)
+          }
+        }
+      }
 
       try {
         const res = await fetch('/api/latest')
@@ -677,35 +1293,65 @@ docker compose up -d --build</pre>
         const tag = data.tag || (data.version ? `v${data.version}` : '')
         const dateStr = data.released_at ? String(data.released_at).slice(0, 10) : ''
 
-        if (!data.ready) {
-          if (banner) {
-            banner.textContent = `双端安装包（${tag || 'v2.2.0'}）正在 GitHub 云端自动构建发布中，完成后本页将自动切换为 .exe 与 .apk 直链下载。`
-          }
-          return
+        if (!data.ready) return
+
+        const pill = document.getElementById('heroVersionPill')
+        if (pill && tag) pill.textContent = `${tag} 正式版 · 100% 本地安全运行 · 支持双端自动更新`
+
+        const banner = document.getElementById('releaseBanner')
+        if (banner && tag) {
+          banner.textContent = `当前最新正式版 ${tag}${dateStr ? `（${dateStr} 发布）` : ''} · 已安装客户端打开后自动弹窗提示一键平滑升级。`
         }
 
-        if (tag && banner) {
-          banner.textContent = `当前最新发布版本 ${tag}${dateStr ? `（${dateStr} 发布）` : ''} · 已安装客户端打开后将自动弹窗提示一键升级。`
-        }
         const win = data.windows || {}
         const apk = data.android || {}
-        if (win.url && winBtn) {
-          winBtn.href = win.url
-          winBtn.textContent = `下载 Windows 安装包 (${tag}${win.size_bytes ? ' · ' + fmtMB(win.size_bytes) : ''})`
-          if (winMeta) winMeta.textContent = `${tag} · ${win.filename || 'AutoForge-Studio-Setup.exe'} · 升级自动保留全部历史数据`
+
+        if (win.url) {
+          const sizeTxt = fmtMB(win.size_bytes)
+          const hWin = document.getElementById('heroWinBtn')
+          const hWinTxt = document.getElementById('heroWinText')
+          const wBtn = document.getElementById('winDlBtn')
+          const wMeta = document.getElementById('winMeta')
+          if (hWin) hWin.href = win.url
+          if (hWinTxt) hWinTxt.textContent = `下载 Windows 版 (${tag})`
+          if (wBtn) {
+            wBtn.href = win.url
+            wBtn.textContent = `下载 Windows 安装包 (${tag}${sizeTxt ? ' · ' + sizeTxt : ''})`
+          }
+          if (wMeta) wMeta.textContent = `${tag} · 64 位标准安装向导 (.exe)${sizeTxt ? ' · ' + sizeTxt : ''}`
+          bindSha('winShaBar', 'winShaText', 'winShaCopy', win.sha256)
         }
-        if (apk.url && apkBtn) {
-          apkBtn.href = apk.url
-          apkBtn.textContent = `下载 Android 客户端 (${tag}${apk.size_bytes ? ' · ' + fmtMB(apk.size_bytes) : ''})`
-          if (apkMeta) apkMeta.textContent = `${tag} · ${apk.filename || 'AutoForge-Companion.apk'} · 局域网直连 & 4G/5G 中继`
+
+        if (apk.url) {
+          const sizeTxt = fmtMB(apk.size_bytes)
+          const hApk = document.getElementById('heroApkBtn')
+          const hApkTxt = document.getElementById('heroApkText')
+          const aBtn = document.getElementById('apkDlBtn')
+          const aMeta = document.getElementById('apkMeta')
+          if (hApk) hApk.href = apk.url
+          if (hApkTxt) hApkTxt.textContent = `获取 Android 伴侣 (${tag})`
+          if (aBtn) {
+            aBtn.href = apk.url
+            aBtn.textContent = `下载 Android 伴侣 (${tag}${sizeTxt ? ' · ' + sizeTxt : ''})`
+          }
+          if (aMeta) aMeta.textContent = `${tag} · Android 原生客户端 (.apk)${sizeTxt ? ' · ' + sizeTxt : ''}`
+          bindSha('apkShaBar', 'apkShaText', 'apkShaCopy', apk.sha256)
         }
-        if (data.notes && notesBox && notesText && notesTitle) {
-          notesTitle.textContent = `最新版本 ${tag} 更新日志${dateStr ? ' · ' + dateStr : ''}`
-          notesText.textContent = String(data.notes).trim()
-          notesBox.style.display = 'block'
+
+        if (data.notes) {
+          const box = document.getElementById('releaseNotesBox')
+          const title = document.getElementById('releaseNotesTitle')
+          const dateBadge = document.getElementById('releaseDateBadge')
+          const txt = document.getElementById('releaseNotesText')
+          if (box && title && txt) {
+            title.textContent = `${tag} 版本更新亮点`
+            if (dateBadge && dateStr) dateBadge.textContent = `发布日期 ${dateStr}`
+            txt.textContent = String(data.notes).trim()
+            box.style.display = 'block'
+          }
         }
       } catch (_err) {
-        // Fallback links to GitHub Releases remain active cleanly
+        // Keep clean defaults
       }
     })()
   </script>
