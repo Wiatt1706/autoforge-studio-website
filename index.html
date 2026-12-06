@@ -422,38 +422,38 @@
     <section id="download">
       <div class="container">
         <div class="sec-head">
-          <div class="sec-kicker">Download & Self-Host</div>
-          <h2>获取 AutoForge Studio 全套客户端</h2>
-          <p>私有运行于你的个人电脑与手机，也支持团队 1 分钟 Docker 自建专属多用户云中继。</p>
+          <div class="sec-kicker">Download & Auto-Update</div>
+          <h2>获取 AutoForge Studio 双端正式安装包</h2>
+          <p id="releaseBanner">自动同步 GitHub Releases 最新版本；已安装的 Windows 桌面端与 Android 手机端均支持应用内自动检测并一键升级。</p>
         </div>
 
         <div class="grid-3">
           <div class="glass dl-card">
             <div>
-              <span class="mono" style="font-size:11px; color:var(--sky);">WINDOWS 10 / 11 (x64)</span>
+              <span class="mono" style="font-size:11px; color:var(--sky);">WINDOWS 10 / 11 (x64 · .EXE 安装包)</span>
               <h3 style="font-size:18px; margin:6px 0;">AutoForge 桌面服务端</h3>
-              <p style="font-size:12.5px; color:var(--dim);">v2.1.0 · 支持系统托盘静默运行与管理员模式</p>
+              <p id="winMeta" style="font-size:12.5px; color:var(--dim);">v2.2.0 · 标准安装向导 · 升级自动保留全部历史数据</p>
               <ul class="dl-list">
-                <li>含高保真导演录制条、悬浮调试工具与 6 套标准案例</li>
-                <li>内置离线 RapidOCR + OpenCV + Chrome CDP 接管</li>
-                <li>支持「管理员身份启动」原生操控向日葵 / ERP 软件</li>
+                <li>内置 Python 运行时、离线 RapidOCR + OpenCV 与 Chrome CDP</li>
+                <li>包含高保真导演录制条、6 套标准案例与系统托盘静默运行</li>
+                <li>已安装客户端检测到新版本自动弹窗，SHA256 校验一键升级</li>
               </ul>
             </div>
-            <a href="./downloads/AutoForge-Studio-Windows.zip" class="btn btn-primary" onclick="alert('提示：将打包后的 Windows 发行包放入本仓库 downloads/AutoForge-Studio-Windows.zip（或替换为 GitHub Releases 链接）即可直接供访客下载！'); return false;">下载 Windows 版</a>
+            <a id="winDlBtn" href="https://github.com/Wiatt1706/autoforge-studio/releases/latest" target="_blank" rel="noreferrer" class="btn btn-primary">下载 Windows 安装包 (.exe)</a>
           </div>
 
           <div class="glass dl-card">
             <div>
-              <span class="mono" style="font-size:11px; color:var(--emerald);">ANDROID APK / iOS PWA</span>
+              <span class="mono" style="font-size:11px; color:var(--emerald);">ANDROID 10+ (.APK 原生安装包)</span>
               <h3 style="font-size:18px; margin:6px 0;">AutoForge 手机伴侣 App</h3>
-              <p style="font-size:12.5px; color:var(--dim);">Capacitor 原生封装 · 声音/系统强提醒通知</p>
+              <p id="apkMeta" style="font-size:12.5px; color:var(--dim);">v2.2.0 · Capacitor 原生封装 · 局域网直连 & 4G/5G 中继</p>
               <ul class="dl-list">
-                <li>下载安装后粘贴配对链接或填设备码即可连私有电脑</li>
-                <li>4G/5G 实时接收局部截图反馈并一键回传反写</li>
-                <li>多台电脑主机自由切换与一键 F12 级远程急停</li>
+                <li>首次打开自动引导绑定私有电脑，支持一键连通性测试</li>
+                <li>实时接收 PC 局部截图强提醒通知，反馈后自动反写目标框</li>
+                <li>App 内独立自动检查新版 APK，覆盖升级保留已绑定主机</li>
               </ul>
             </div>
-            <a href="./downloads/AutoForge-Companion.apk" class="btn btn-glass" onclick="alert('提示：在 mobile-app 目录打包 Android APK 后放入 downloads/AutoForge-Companion.apk（或替换为 GitHub Releases 链接）即可供用户直接下载！'); return false;">下载 Android APK</a>
+            <a id="apkDlBtn" href="https://github.com/Wiatt1706/autoforge-studio/releases/latest" target="_blank" rel="noreferrer" class="btn btn-glass">下载 Android 客户端 (.apk)</a>
           </div>
 
           <div class="glass dl-card">
@@ -461,12 +461,19 @@
               <span class="mono" style="font-size:11px; color:var(--violet);">DOCKER · 512MB VPS</span>
               <h3 style="font-size:18px; margin:6px 0;">多用户云端中继服务</h3>
               <p style="font-size:12.5px; color:var(--dim);">开源 FastAPI + WebSocket 零配置内网穿透枢纽</p>
-              <pre class="mono" style="margin-top:14px;">git clone &lt;your-repo&gt;
-cd cloud-relay
+              <pre class="mono" style="margin-top:14px;">git clone https://github.com/Wiatt1706/autoforge-studio.git
+cd autoforge-studio/cloud-relay
 docker compose up -d --build</pre>
             </div>
             <a href="#architecture" class="btn btn-glass">查看中继接入说明</a>
           </div>
+        </div>
+        <div id="releaseNotesBox" class="glass" style="display:none; margin-top:18px; padding:16px 20px; border-radius:16px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:12px; margin-bottom:8px;">
+            <span class="mono" id="releaseNotesTitle" style="font-size:12px; color:var(--sky); font-weight:600;">最新版本更新日志</span>
+            <a id="releaseAllLink" href="https://github.com/Wiatt1706/autoforge-studio/releases" target="_blank" rel="noreferrer" style="font-size:12px; color:var(--muted);">查看全部历史版本 ↗</a>
+          </div>
+          <pre id="releaseNotesText" style="margin:0; white-space:pre-wrap; font-family:inherit; font-size:12.5px; color:var(--muted); line-height:1.7;"></pre>
         </div>
       </div>
     </section>
@@ -650,6 +657,54 @@ docker compose up -d --build</pre>
 
     renderDemo(0)
     renderBp(0)
+
+    // Automatically hydrate real .exe & .apk direct download links from GitHub Releases!
+    ;(async function syncLatestRelease() {
+      const REPO = 'Wiatt1706/autoforge-studio'
+      const winBtn = document.getElementById('winDlBtn')
+      const apkBtn = document.getElementById('apkDlBtn')
+      const winMeta = document.getElementById('winMeta')
+      const apkMeta = document.getElementById('apkMeta')
+      const banner = document.getElementById('releaseBanner')
+      const notesBox = document.getElementById('releaseNotesBox')
+      const notesTitle = document.getElementById('releaseNotesTitle')
+      const notesText = document.getElementById('releaseNotesText')
+      const fmtMB = (bytes) => (bytes > 0 ? `${(bytes / (1024 * 1024)).toFixed(1)} MB` : '')
+
+      try {
+        const res = await fetch(`https://api.github.com/repos/${REPO}/releases/latest`, {
+          headers: { Accept: 'application/vnd.github+json' },
+        })
+        if (!res.ok) return
+        const rel = await res.json()
+        const tag = rel.tag_name || ''
+        const dateStr = rel.published_at ? rel.published_at.slice(0, 10) : ''
+        const assets = Array.isArray(rel.assets) ? rel.assets : []
+        const winAsset = assets.find((a) => /\.exe$/i.test(a.name || ''))
+        const apkAsset = assets.find((a) => /\.apk$/i.test(a.name || ''))
+
+        if (tag && banner) {
+          banner.textContent = `当前最新发布版本 ${tag}${dateStr ? `（${dateStr} 发布）` : ''} · 已安装客户端打开后将自动弹窗提示一键升级。`
+        }
+        if (winAsset && winBtn) {
+          winBtn.href = winAsset.browser_download_url
+          winBtn.textContent = `下载 Windows 安装包 (${tag}${winAsset.size ? ' · ' + fmtMB(winAsset.size) : ''})`
+          if (winMeta) winMeta.textContent = `${tag} · ${winAsset.name} · 升级自动保留全部历史数据`
+        }
+        if (apkAsset && apkBtn) {
+          apkBtn.href = apkAsset.browser_download_url
+          apkBtn.textContent = `下载 Android 客户端 (${tag}${apkAsset.size ? ' · ' + fmtMB(apkAsset.size) : ''})`
+          if (apkMeta) apkMeta.textContent = `${tag} · ${apkAsset.name} · 局域网直连 & 4G/5G 中继`
+        }
+        if (rel.body && notesBox && notesText && notesTitle) {
+          notesTitle.textContent = `最新版本 ${tag} 更新日志${dateStr ? ' · ' + dateStr : ''}`
+          notesText.textContent = rel.body.trim()
+          notesBox.style.display = 'block'
+        }
+      } catch (_err) {
+        // Fallback links to GitHub Releases remain active cleanly
+      }
+    })()
   </script>
 </body>
 </html>
