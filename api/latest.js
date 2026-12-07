@@ -11,27 +11,27 @@ module.exports = async function handler(req, res) {
     const t = String(raw || '').trim()
     // Never expose raw conventional git commit subjects like "fix(ci): ..." on public product surfaces
     if (!t || /^(fix|feat|chore|refactor|docs|ci|build|style|test)(\([^)]+\))?:/i.test(t)) {
-      return `AutoForge Studio v${ver} 正式发布：全面优化 Windows 安装体验、升级手机端「扫一扫 / 一键粘贴」极简配对，并持续提升离线视觉识字与高保真录制稳定性。`
+      return `AutoForge Studio v${ver} 旗舰版发布：全新 Apple/Google 极简去线留白界面与棱镜品牌图标、免 CDP 通用网页元素拾取、调试自动收起磁吸浮条与人工干预原地接管续录、远程桌面智能视觉就绪守卫，以及全站 shadcn 组件升级。`
     }
     return t
   }
 
   const fallback = {
-    version: '2.2.1',
-    tag: 'v2.2.1',
+    version: '2.5.0',
+    tag: 'v2.5.0',
     released_at: '',
-    notes: cleanNotes('', '2.2.1'),
+    notes: cleanNotes('', '2.5.0'),
     mandatory: false,
     release_page: `https://github.com/${repo}/releases`,
     ready: false,
     windows: {
-      filename: 'AutoForge-Studio-Setup-2.2.1.exe',
+      filename: 'AutoForge-Studio-Setup-2.5.0.exe',
       url: `https://github.com/${repo}/releases/latest`,
       sha256: '',
       size_bytes: 0,
     },
     android: {
-      filename: 'AutoForge-Companion-2.2.1.apk',
+      filename: 'AutoForge-Companion-2.5.0.apk',
       url: `https://github.com/${repo}/releases/latest`,
       sha256: '',
       size_bytes: 0,

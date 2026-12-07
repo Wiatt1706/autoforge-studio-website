@@ -115,14 +115,12 @@
     }
 
     .brand-icon {
-      width: 30px;
-      height: 30px;
+      width: 32px;
+      height: 32px;
       border-radius: 9px;
-      background: linear-gradient(145deg, #16243d, #0a1020);
-      border: 1px solid rgba(56, 189, 248, 0.45);
-      box-shadow: 0 0 18px rgba(56, 189, 248, 0.25);
       display: grid;
       place-items: center;
+      filter: drop-shadow(0 4px 12px rgba(37, 99, 235, 0.35));
     }
 
     .nav-links {
@@ -758,8 +756,22 @@
     <header class="nav">
       <a href="#" class="brand">
         <span class="brand-icon">
-          <svg width="17" height="17" viewBox="0 0 24 24" fill="none">
-            <path d="M13.5 2L4.5 13.5H11.2L9.8 22L19.5 10.2H12.8L13.5 2Z" fill="#38BDF8"/>
+          <svg width="32" height="32" viewBox="0 0 64 64" fill="none">
+            <defs>
+              <radialGradient id="navSqBg" cx="28%" cy="14%" r="92%">
+                <stop offset="0%" stop-color="#2563EB"/>
+                <stop offset="46%" stop-color="#172554"/>
+                <stop offset="100%" stop-color="#0B1220"/>
+              </radialGradient>
+              <linearGradient id="navPrism" x1="26" y1="36" x2="40" y2="46" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#7DD3FC"/>
+                <stop offset="100%" stop-color="#2563EB"/>
+              </linearGradient>
+            </defs>
+            <rect x="2" y="2" width="60" height="60" rx="15" fill="url(#navSqBg)"/>
+            <rect x="2.75" y="2.75" width="58.5" height="58.5" rx="14.25" stroke="white" stroke-opacity="0.2" stroke-width="1.2"/>
+            <path d="M29.4 13.4C30.4 11.1 33.6 11.1 34.6 13.4L49.4 49.2H42.6L32 22.8L21.4 49.2H14.6L29.4 13.4Z" fill="#FFFFFF"/>
+            <path d="M27.1 36.2H36.6L40.1 40.1L35.5 44.3H25.7L28.9 40.1L27.1 36.2Z" fill="url(#navPrism)"/>
           </svg>
         </span>
         <span>AutoForge Studio</span>
@@ -781,7 +793,7 @@
       <div class="container">
         <div class="hero-pill">
           <span class="pulse-dot"></span>
-          <span id="heroVersionPill">v2.2.1 正式版 · 本地离线引擎 · 双端自动升级</span>
+          <span id="heroVersionPill">v2.5.0 正式版 · 全新极简设计 · 人工接管续录 · 免 CDP 拾取</span>
         </div>
 
         <h1>
@@ -898,14 +910,14 @@
               <div class="icon-box">
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.5" fill="currentColor"/></svg>
               </div>
-              <h3>高保真导演级录制 · 录制中随时切入智能步骤</h3>
-              <p>操作一遍即自动生成可复用流程。原生捕获输入法真实上屏中文，并在录制悬浮条上随时插入「数据池取值」「离线 OCR 视觉巡检」「区域截图手机复核」，一次录完即可上线运行。</p>
+              <h3>磁吸悬浮导演录制 · 免 CDP 通用取数与实时调试接管</h3>
+              <p>操作一遍即自动精简生成高保真流程：支持免 CDP 通用网页/桌面元素拾取、提取结果粘贴即动态变量；运行调试时自动收起主窗为顶部磁吸浮条，人工一动键鼠即刻断点并支持一键原地「接管续录」。</p>
             </div>
             <div class="mini-visual mono" style="display:flex; flex-wrap:wrap; gap:8px; align-items:center; justify-content:space-between; color:#cbd5e1;">
-              <span><span style="color:#fb7185;">●</span> 录制中 · 5 步</span>
-              <span style="color:#38bdf8;">[插数据池]</span>
+              <span><span style="color:#fb7185;">●</span> 录制中 · 磁吸贴边</span>
+              <span style="color:#38bdf8;">[提取结果]</span>
               <span style="color:#fbbf24;">[视觉巡检]</span>
-              <span style="color:#c084fc;">[截图协助]</span>
+              <span style="color:#c084fc;">[接管续录]</span>
               <span style="color:#34d399;">[ESC 完成]</span>
             </div>
           </div>
@@ -915,16 +927,16 @@
               <div class="icon-box" style="color:var(--emerald); border-color:rgba(52,211,153,0.28); background:rgba(52,211,153,0.1);">
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
               </div>
-              <h3>智能自适应视觉就绪引擎</h3>
-              <p>执行前自动感知目标窗口、局部视觉锚点与画面稳定态：页面就绪即刻推进，弱网或卡顿时自动耐心等待，兼顾速度与稳健。</p>
+              <h3>远控感知 · 自适应视觉就绪引擎</h3>
+              <p>执行前自动检测目标窗口、局部视觉锚点与 8×6 分块画面稳定态：不仅跳过多余停顿，更能自动识别向日葵/ToDesk 远程桌面加载与转圈状态，等到画面真正就绪再精准点击。</p>
             </div>
             <div class="mini-visual">
               <div style="display:flex; justify-content:space-between; color:#94a3b8;">
                 <span>目标控件就绪即执行</span>
-                <span class="mono" style="color:var(--emerald);">提速 85%+</span>
+                <span class="mono" style="color:var(--emerald);">提速 85%+ · 零点空</span>
               </div>
               <div class="speed-bar"><div class="speed-fill"></div></div>
-              <div class="mono" style="font-size:10.5px; color:var(--dim);">原操作间隔 9.2s → 实际等待 0.42s</div>
+              <div class="mono" style="font-size:10.5px; color:var(--dim);">本地秒过 · 远控加载自动守候</div>
             </div>
           </div>
 
@@ -1027,7 +1039,7 @@
             <div>
               <span class="dl-badge mono" style="background:rgba(56,189,248,0.14); color:#7dd3fc; border:1px solid rgba(56,189,248,0.3);">WINDOWS 10 / 11 · 64 位安装版</span>
               <h3 style="font-size:21px; font-weight:700; margin-bottom:4px;">AutoForge Studio 桌面端</h3>
-              <p id="winMeta" class="mono" style="font-size:12px; color:var(--muted);">v2.2.1 · 标准安装向导 (.exe)</p>
+              <p id="winMeta" class="mono" style="font-size:12px; color:var(--muted);">v2.5.0 · 标准安装向导 (.exe)</p>
               <ul class="dl-list">
                 <li>内置完整运行环境与离线 OCR 视觉模型，免配依赖</li>
                 <li>支持系统托盘静默运行、全局热键与管理员模式</li>
@@ -1050,7 +1062,7 @@
             <div>
               <span class="dl-badge mono" style="background:rgba(52,211,153,0.12); color:#6ee7b7; border:1px solid rgba(52,211,153,0.28);">ANDROID 10+ · 原生安装包</span>
               <h3 style="font-size:21px; font-weight:700; margin-bottom:4px;">AutoForge 手机伴侣 App</h3>
-              <p id="apkMeta" class="mono" style="font-size:12px; color:var(--muted);">v2.2.1 · Android 客户端 (.apk)</p>
+              <p id="apkMeta" class="mono" style="font-size:12px; color:var(--muted);">v2.5.0 · Android 客户端 (.apk)</p>
               <ul class="dl-list">
                 <li>内置相机扫码配对与一键剪贴板粘贴直连，告别手输参数</li>
                 <li>支持局部截图实时强提醒通知、快捷回复反写与多选决策</li>

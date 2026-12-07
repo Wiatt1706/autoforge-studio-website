@@ -1,12 +1,17 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
   <defs>
-    <linearGradient id="g" x1="8" y1="6" x2="56" y2="58" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#38BDF8"/>
+    <radialGradient id="afSqBg" cx="28%" cy="14%" r="92%">
+      <stop offset="0%" stop-color="#2563EB"/>
+      <stop offset="46%" stop-color="#172554"/>
+      <stop offset="100%" stop-color="#0B1220"/>
+    </radialGradient>
+    <linearGradient id="afPrism" x1="26" y1="36" x2="40" y2="46" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#7DD3FC"/>
       <stop offset="100%" stop-color="#2563EB"/>
     </linearGradient>
   </defs>
-  <rect x="4" y="4" width="56" height="56" rx="16" fill="url(#g)"/>
-  <rect x="18" y="18" width="28" height="28" rx="6" stroke="#FFFFFF" stroke-width="3.2"/>
-  <rect x="26" y="26" width="12" height="12" rx="3" fill="#FFFFFF"/>
-  <path d="M26 11v7M38 11v7M26 46v7M38 46v7M11 26h7M11 38h7M46 26h7M46 38h7" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/>
+  <rect x="2" y="2" width="60" height="60" rx="15" fill="url(#afSqBg)"/>
+  <rect x="2.75" y="2.75" width="58.5" height="58.5" rx="14.25" stroke="white" stroke-opacity="0.18" stroke-width="1.2"/>
+  <path d="M29.4 13.4C30.4 11.1 33.6 11.1 34.6 13.4L49.4 49.2H42.6L32 22.8L21.4 49.2H14.6L29.4 13.4Z" fill="#FFFFFF"/>
+  <path d="M27.1 36.2H36.6L40.1 40.1L35.5 44.3H25.7L28.9 40.1L27.1 36.2Z" fill="url(#afPrism)"/>
 </svg>
