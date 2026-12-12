@@ -1,6 +1,6 @@
-# AutoForge Studio — Official Website
+# 序岚 Orlume Studio — Official Website
 
-AutoForge Studio 官方产品网站（纯静态毛玻璃极简设计，零构建依赖，支持 Vercel 全球 Edge 秒级部署）。
+序岚 Orlume Studio 官方产品网站（静态网页与版本查询接口，零构建依赖，支持 Vercel 全球 Edge 秒级部署）。
 
 [![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https://github.com/Wiatt1706/autoforge-studio-website)
 

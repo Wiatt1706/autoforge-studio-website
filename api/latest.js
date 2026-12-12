@@ -11,27 +11,27 @@ module.exports = async function handler(req, res) {
     const t = String(raw || '').trim()
     // Never expose raw conventional git commit subjects like "fix(ci): ..." on public product surfaces
     if (!t || /^(fix|feat|chore|refactor|docs|ci|build|style|test)(\([^)]+\))?:/i.test(t)) {
-      return `AutoForge Studio v${ver} 旗舰版发布：全新 Apple/Google 极简去线留白界面与棱镜品牌图标、免 CDP 通用网页元素拾取、调试自动收起磁吸浮条与人工干预原地接管续录、远程桌面智能视觉就绪守卫，以及全站 shadcn 组件升级。`
+      return `序岚 Orlume Studio v${ver} 已发布。`
     }
     return t
   }
 
   const fallback = {
-    version: '2.5.0',
-    tag: 'v2.5.0',
+    version: '',
+    tag: '',
     released_at: '',
-    notes: cleanNotes('', '2.5.0'),
+    notes: '',
     mandatory: false,
     release_page: `https://github.com/${repo}/releases`,
     ready: false,
     windows: {
-      filename: 'AutoForge-Studio-Setup-2.5.0.exe',
+      filename: '',
       url: `https://github.com/${repo}/releases/latest`,
       sha256: '',
       size_bytes: 0,
     },
     android: {
-      filename: 'AutoForge-Companion-2.5.0.apk',
+      filename: '',
       url: `https://github.com/${repo}/releases/latest`,
       sha256: '',
       size_bytes: 0,
@@ -42,7 +42,7 @@ module.exports = async function handler(req, res) {
   try {
     const r = await fetch(`https://github.com/${repo}/releases/latest/download/latest.json`, {
       redirect: 'follow',
-      headers: { 'User-Agent': 'AutoForge-Website-Edge/2.2.1' },
+      headers: { 'User-Agent': 'Orlume-Website/2.7' },
     })
     if (r.ok) {
       const data = await r.json()
@@ -68,7 +68,7 @@ module.exports = async function handler(req, res) {
     const r = await fetch(`https://api.github.com/repos/${repo}/releases/latest`, {
       headers: {
         Accept: 'application/vnd.github+json',
-        'User-Agent': 'AutoForge-Website-Edge/2.2.1',
+        'User-Agent': 'Orlume-Website/2.7',
       },
     })
     if (r.ok) {
