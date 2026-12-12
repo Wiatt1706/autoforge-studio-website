@@ -1,30 +1,40 @@
-const steps = document.querySelector('#steps')
-const examples = [
-  [...steps.children].map(item => [item.firstChild.textContent, item.lastChild.textContent]),
-  [
-    ['读取库存', '定时访问库存列表，逐行提取可用数量。'],
-    ['判断余量', '用条件分支筛出少于 10 件的商品。'],
-    ['手机确认', '将截图发到手机，等你确认后继续处理。'],
-  ],
-  [
-    ['下载发票', '打开开票记录，依次下载当月文件。'],
-    ['读取票面', '用 OCR 识别票面上的日期和发票号码。'],
-    ['整理文件', '用脚本按月份归档，遇到重名文件暂停确认。'],
-  ],
-]
-const choices = document.querySelectorAll('.choices button')
-choices.forEach((button, index) => {
-  button.addEventListener('click', () => {
-    choices.forEach(item => item.setAttribute('aria-pressed', String(item === button)))
-    steps.replaceChildren(...examples[index].map(([title, body]) => {
-      const li = document.createElement('li')
-      const label = document.createElement('b')
-      label.textContent = title
-      li.append(label, body)
-      return li
-    }))
-  })
-})
+let preference
+try { preference = localStorage.getItem('runfold.language') } catch {}
+const lang = new URLSearchParams(location.search).get('lang') || preference || navigator.language
+const zh = lang.toLowerCase().startsWith('zh')
+document.documentElement.lang = zh ? 'zh-CN' : 'en'
+if (zh) {
+  document.title = 'Runfold · 桌面与网页自动化'
+  document.querySelectorAll('[data-zh]').forEach(el => { el.textContent = el.dataset.zh })
+}
+document.querySelector('#language').onclick = () => {
+  const url = new URL(location.href)
+  const next = zh ? 'en' : 'zh'
+  try { localStorage.setItem('runfold.language', next) } catch {}
+  url.searchParams.set('lang', next)
+  location.replace(url)
+}
+
+const views = {
+  studio: ['Describe a task, start recording, or open a saved workflow.', '描述一项任务、开始录制或打开已有流程。'],
+  chat: ['Ask for changes, review the steps and open the draft in the editor.', '用对话调整步骤，确认后进入流程编辑器。'],
+  recorder: ['Pause, undo or extract data while recording. Press Esc to finish.', '录制过程中可以暂停、撤销、提取数据。按 Esc 完成。'],
+  schedules: ['Check the next run, pause a schedule or start a workflow now.', '查看下次执行时间、暂停计划或立即运行流程。'],
+  companion: ['Review a request and resume a paused workflow from your phone.', '在手机上处理审批，让暂停的流程继续运行。'],
+}
+const buttons = document.querySelectorAll('.tabs button')
+function show(view) {
+  const description = views[view][zh ? 1 : 0]
+  buttons.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.view === view)))
+  document.querySelector('.stage').dataset.view = view
+  const image = document.querySelector('#preview')
+  image.src = './' + view + (zh ? '-zh' : '') + (view === 'recorder' ? '.png' : '.webp')
+  image.alt = description
+  document.querySelector('#zoom').href = image.src
+  document.querySelector('#description').textContent = description
+}
+buttons.forEach(b => b.onclick = () => show(b.dataset.view))
+show('studio')
 
 async function syncRelease() {
   const response = await fetch('/api/latest')
@@ -41,13 +51,15 @@ async function syncRelease() {
     button.href = asset.url
     if (button.closest('.packages')) {
       const size = asset.size_bytes ? ' · ' + (asset.size_bytes / 1048576).toFixed(1) + ' MB' : ''
-      button.textContent = (os === 'android' ? '下载 APK' : '下载 EXE') + size + ' ↓'
+      button.textContent = (zh ? '下载 ' : 'Download ') + (os === 'android' ? 'APK' : 'EXE') + size + ' ↓'
     }
   }
   if (data.notes) {
     const release = document.querySelector('#release')
-    release.querySelector('p').textContent = data.notes
+    const paragraphs = data.notes.trim().split(/\n\s*\n/)
+    const local = paragraphs.filter(line => /[\u4e00-\u9fff]/.test(line) === zh)
+    release.querySelector('p').textContent = local.length && paragraphs.length > 1 ? local.join('\n\n') : data.notes
     release.hidden = false
   }
 }
-syncRelease().catch(() => { /* Static links lead to the latest GitHub release. */ })
+if (location.protocol === 'https:') syncRelease().catch(() => { /* Static links lead to the latest GitHub release. */ })

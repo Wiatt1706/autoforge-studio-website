@@ -11,7 +11,7 @@ module.exports = async function handler(req, res) {
     const t = String(raw || '').trim()
     // Never expose raw conventional git commit subjects like "fix(ci): ..." on public product surfaces
     if (!t || /^(fix|feat|chore|refactor|docs|ci|build|style|test)(\([^)]+\))?:/i.test(t)) {
-      return `序岚 Orlume Studio v${ver} 已发布。`
+      return `Runfold Studio v${ver} 已发布。`
     }
     return t
   }
@@ -42,7 +42,7 @@ module.exports = async function handler(req, res) {
   try {
     const r = await fetch(`https://github.com/${repo}/releases/latest/download/latest.json`, {
       redirect: 'follow',
-      headers: { 'User-Agent': 'Orlume-Website/2.7' },
+      headers: { 'User-Agent': 'Runfold-Website/2.9' },
     })
     if (r.ok) {
       const data = await r.json()
@@ -68,7 +68,7 @@ module.exports = async function handler(req, res) {
     const r = await fetch(`https://api.github.com/repos/${repo}/releases/latest`, {
       headers: {
         Accept: 'application/vnd.github+json',
-        'User-Agent': 'Orlume-Website/2.7',
+        'User-Agent': 'Runfold-Website/2.9',
       },
     })
     if (r.ok) {
@@ -87,13 +87,13 @@ module.exports = async function handler(req, res) {
           notes: cleanNotes(rel.body, version),
           mandatory: false,
           release_page: rel.html_url || `https://github.com/${repo}/releases/latest`,
-          ready: Boolean(win || apk),
+          ready: Boolean(win && apk),
           source: 'github_api',
           windows: win
             ? {
                 filename: win.name,
                 url: win.browser_download_url,
-                sha256: '',
+                sha256: (win.digest || '').replace(/^sha256:/, ''),
                 size_bytes: win.size || 0,
               }
             : fallback.windows,
@@ -101,7 +101,7 @@ module.exports = async function handler(req, res) {
             ? {
                 filename: apk.name,
                 url: apk.browser_download_url,
-                sha256: '',
+                sha256: (apk.digest || '').replace(/^sha256:/, ''),
                 size_bytes: apk.size || 0,
               }
             : fallback.android,
